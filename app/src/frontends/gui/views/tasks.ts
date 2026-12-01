@@ -34,8 +34,6 @@ export interface TasksView {
   setHidden(hidden: ReadonlySet<string>): void;
   /** Replaces the list with a message, e.g. a configuration error. */
   setError(message: string): void;
-  /** The sync line shown in the banner too, so it is visible while the overview is closed. */
-  syncProblems(): string | null;
 }
 
 const STATUS_NAME: Record<ReminderStatus, () => string> = {
@@ -85,7 +83,8 @@ export function createTasksView(toast: (message: string) => void): TasksView {
   let model: TasksModel | null = null;
   let hidden: ReadonlySet<string> = new Set();
 
-  const banner = new Adw.Banner({ revealed: false });
+  // A 401 has one way out, so the banner offers it; the other states only wait for the next try.
+  const banner = new Adw.Banner({ revealed: false, actionName: 'win.preferences' });
   const sections = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 18 });
   for (const side of ['start', 'end', 'top', 'bottom'] as const) sections[`set_margin_${side}`](12);
   const clamp = new Adw.Clamp({ maximumSize: 720, child: sections });
@@ -181,8 +180,12 @@ export function createTasksView(toast: (message: string) => void): TasksView {
   function render(): void {
     if (model === null) return;
     const now = new Date();
-    const problems = describeSyncProblems(model.syncStatus());
+    const sources = model.syncStatus();
+    const problems = describeSyncProblems(sources);
     banner.set_title(problems ?? '');
+    banner.set_button_label(
+      sources.some((s) => s.status?.state.kind === 'auth-rejected') ? _('Sign in again') : null,
+    );
     banner.set_revealed(problems !== null);
 
     clear();
@@ -234,6 +237,5 @@ export function createTasksView(toast: (message: string) => void): TasksView {
       status.set_icon_name('dialog-warning-symbolic');
       stack.set_visible_child_name('status');
     },
-    syncProblems: () => (model ? describeSyncProblems(model.syncStatus()) : null),
   };
 }

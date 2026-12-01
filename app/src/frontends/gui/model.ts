@@ -57,7 +57,7 @@ export interface TasksModel {
   writable(calendarUid: string): boolean;
   setDone(item: ReminderItem, done: boolean): Promise<WriteOutcome>;
   postpone(item: ReminderItem): Promise<WriteOutcome>;
-  syncStatus(): { name: string; status: SourceStatus | null }[];
+  syncStatus(): { name: string; context?: string | null; status: SourceStatus | null }[];
   subscribe(listener: () => void): () => void;
   focus(): void;
   refresh(): void;
@@ -180,7 +180,11 @@ export function createTasksModel(deps: TasksModelDeps): TasksModel {
     syncStatus: () =>
       calendars
         .filter((c) => c.kind === 'reminder')
-        .map((c) => ({ name: c.name || _('Untitled'), status: statuses.get(c.uid) ?? null })),
+        .map((c) => ({
+          name: c.name || _('Untitled'),
+          context: c.account,
+          status: statuses.get(c.uid) ?? null,
+        })),
     subscribe(listener) {
       listeners.add(listener);
       return () => {

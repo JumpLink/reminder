@@ -121,6 +121,16 @@ export default async () => {
       expect(byLane.get('todo')?.sort()).toEqualArray(['Order seed potatoes', 'Sharpen the plane iron']);
     });
 
+    await it('reports the sync state of every board by its title', async () => {
+      const { service, model } = await setup();
+      expect(model.syncStatus().map((entry) => entry.status)).toEqualArray([null, null]);
+      await service.start();
+      await settle(() => model.snapshot().loading === false, 'finished its first round');
+      const states = model.syncStatus();
+      expect(states.map((entry) => entry.name).length).toBe(2);
+      expect(states.every((entry) => entry.status?.state.kind === 'current')).toBe(true);
+    });
+
     await it('re-renders nothing on a board that answered unchanged', async () => {
       const { source, service, model } = await setup();
       await service.start();

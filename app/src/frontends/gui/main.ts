@@ -25,6 +25,7 @@ import {
   APP_VERSION,
   CALENDAR_MODE_HOOK,
   CARD_HOOK,
+  OVERVIEW_HOOK,
   DEV_HOOK_PREFIX,
   PREFS_HOOK,
   SCHEME_HOOK,
@@ -129,6 +130,7 @@ async function startServices(window: MainWindow): Promise<void> {
     if (page) services.open(page);
     // After `start`, so the first sync has filled the board the hook wants a card from.
     if (process.env[CARD_HOOK]) window.openFirstCard();
+    if (process.env[OVERVIEW_HOOK]) window.openOverview();
   } catch (err) {
     window.showError(errorMessage(err));
   }

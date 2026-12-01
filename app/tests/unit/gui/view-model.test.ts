@@ -5,6 +5,8 @@ import {
   buildSourceSections,
   buildVisibleAgenda,
   colourFor,
+  buildSyncRows,
+  describeSourceStatus,
   describeSyncProblems,
   dueDate,
   overviewContainerFor,
@@ -114,6 +116,89 @@ export default async () => {
       const bad = { state: { kind: 'auth-rejected' } as const, lastSuccessAt: null };
       const text = describeSyncProblems([{ name: 'Work', status: bad }]) ?? '';
       expect(text.includes('Work')).toBe(true);
+    });
+  });
+
+  await describe('sync state per source', async () => {
+    const now = new Date(2026, 11, 1, 15, 0);
+    const at = (h: number, m: number, day = 1) => new Date(2026, 11, day, h, m).toISOString();
+
+    await it('says when a current source was updated', async () => {
+      const row = describeSourceStatus({ state: { kind: 'current' }, lastSuccessAt: at(14, 5) }, now);
+      expect(row.problem).toBe(false);
+      expect(row.text.includes('14:05')).toBe(true);
+    });
+
+    await it('adds the date when the data is from another day', async () => {
+      const row = describeSourceStatus({ state: { kind: 'current' }, lastSuccessAt: at(9, 30, 28) }, now);
+      expect(row.text.includes('09:30')).toBe(true);
+      expect(row.text.includes('28')).toBe(true);
+    });
+
+    await it('keeps the age of the data visible on a failure', async () => {
+      const row = describeSourceStatus({ state: { kind: 'stale' }, lastSuccessAt: at(13, 50) }, now);
+      expect(row.problem).toBe(true);
+      expect(row.text.includes('13:50')).toBe(true);
+    });
+
+    await it('names the time of the next attempt when rate limited', async () => {
+      const row = describeSourceStatus(
+        { state: { kind: 'rate-limited', retryAt: at(15, 30) }, lastSuccessAt: null },
+        now,
+      );
+      expect(row.problem).toBe(true);
+      expect(row.text.includes('15:30')).toBe(true);
+    });
+
+    await it('gives the reason the server named for no access', async () => {
+      const row = describeSourceStatus(
+        { state: { kind: 'no-access', reason: 'archived' }, lastSuccessAt: null },
+        now,
+      );
+      expect(row.text.includes('archived')).toBe(true);
+    });
+
+    await it('is no problem while a source still loads', async () => {
+      expect(describeSourceStatus(null, now).problem).toBe(false);
+      expect(
+        describeSourceStatus({ state: { kind: 'pending' }, lastSuccessAt: at(8, 0) }, now).text.includes(
+          '08:00',
+        ),
+      ).toBe(true);
+    });
+
+    await it('lists each problem, then one row for every source that is fine', async () => {
+      const rows = buildSyncRows(
+        [
+          { name: 'Home', status: { state: { kind: 'current' }, lastSuccessAt: at(14, 0) } },
+          { name: 'Groceries', status: { state: { kind: 'current' }, lastSuccessAt: at(13, 0) } },
+          {
+            name: 'Tasks',
+            context: 'Studio',
+            status: { state: { kind: 'auth-rejected' }, lastSuccessAt: null },
+          },
+        ],
+        now,
+      );
+      expect(rows.length).toBe(2);
+      expect(rows[0].name).toBe('Tasks');
+      expect(rows[0].text.startsWith('Studio · ')).toBe(true);
+      expect(rows.map((r) => r.signIn)).toEqualArray([true, false]);
+      // The group is as old as its oldest member.
+      expect(rows[1].text.includes('13:00')).toBe(true);
+    });
+
+    await it('says loading while any healthy source has never answered', async () => {
+      const rows = buildSyncRows(
+        [
+          { name: 'Home', status: { state: { kind: 'current' }, lastSuccessAt: at(14, 0) } },
+          { name: 'Work', status: null },
+        ],
+        now,
+      );
+      expect(rows.length).toBe(1);
+      expect(rows[0].problem).toBe(false);
+      expect(rows[0].text.includes('14:00')).toBe(false);
     });
   });
 };

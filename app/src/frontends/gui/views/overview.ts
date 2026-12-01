@@ -15,7 +15,7 @@ import { _, type CalendarInfo } from '@reminder/core';
 
 import type { SizeClass } from '../constants.ts';
 import { onSignal } from '../signals.ts';
-import { buildSourceSections, overviewContainerFor } from '../view-model.ts';
+import { buildSourceSections, overviewContainerFor, type SyncRow } from '../view-model.ts';
 
 export interface Overview {
   /** Wraps `content`; set this where the content was meant to go. */
@@ -24,8 +24,8 @@ export interface Overview {
   button: Gtk.ToggleButton;
   setSizeClass(sizeClass: SizeClass): void;
   setSources(calendars: readonly CalendarInfo[], hidden: ReadonlySet<string>): void;
-  /** One line about sources that are not up to date, or null to clear it. */
-  setBanner(text: string | null): void;
+  /** Every synced source with its state; the list is left out while there is none. */
+  setSync(rows: readonly SyncRow[]): void;
 }
 
 export function createOverview(
@@ -35,9 +35,16 @@ export function createOverview(
   const list = new SourceList();
   onSignal(list, 'source-toggled', (_self: unknown, id: string, visible: boolean) => onToggled(id, visible));
 
-  const banner = new Gtk.Label({ wrap: true, xalign: 0, visible: false });
-  banner.add_css_class('caption');
-  banner.add_css_class('warning');
+  const refresh = new Gtk.Button({
+    iconName: 'view-refresh-symbolic',
+    tooltipText: _('Refresh'),
+    actionName: 'win.refresh',
+    valign: Gtk.Align.CENTER,
+  });
+  refresh.add_css_class('flat');
+  refresh.update_property([Gtk.AccessibleProperty.LABEL], [_('Refresh')]);
+  const sync = new Adw.PreferencesGroup({ title: _('Sync'), headerSuffix: refresh, visible: false });
+  let syncRows: Gtk.Widget[] = [];
 
   const body = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 12 });
   body.set_margin_start(12);
@@ -45,10 +52,12 @@ export function createOverview(
   body.set_margin_top(12);
   body.set_margin_bottom(12);
   body.append(list);
-  body.append(banner);
+  body.append(sync);
   const scroller = new Gtk.ScrolledWindow({
     hscrollbarPolicy: Gtk.PolicyType.NEVER,
     vexpand: true,
+    // A bottom sheet is as tall as its content asks for; without this it asks for almost nothing.
+    propagateNaturalHeight: true,
     child: body,
   });
 
@@ -134,9 +143,32 @@ export function createOverview(
     button,
     setSizeClass,
     setSources: (calendars, hidden) => list.setSections(buildSourceSections(calendars, hidden)),
-    setBanner(text) {
-      banner.set_label(text ?? '');
-      banner.set_visible(text !== null);
+    setSync(rows) {
+      for (const row of syncRows) sync.remove(row);
+      syncRows = rows.map((entry) => {
+        const row = new Adw.ActionRow({
+          title: entry.name,
+          subtitle: entry.text,
+          useMarkup: false,
+          subtitleLines: 3,
+        });
+        if (entry.problem) {
+          const icon = Gtk.Image.new_from_icon_name('dialog-warning-symbolic');
+          icon.add_css_class('warning');
+          row.add_prefix(icon);
+        }
+        if (entry.signIn) {
+          const signIn = new Gtk.Button({
+            label: _('Sign in'),
+            actionName: 'win.preferences',
+            valign: Gtk.Align.CENTER,
+          });
+          row.add_suffix(signIn);
+        }
+        sync.add(row);
+        return row;
+      });
+      sync.set_visible(rows.length > 0);
     },
   };
 }

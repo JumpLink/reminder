@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: reminder\n"
 "Report-Msgid-Bugs-To: https://github.com/JumpLink/reminder/issues\n"
-"POT-Creation-Date: 2026-11-23 18:46+0100\n"
+"POT-Creation-Date: 2026-12-01 17:48+0100\n"
 "PO-Revision-Date: 2026-10-29 21:01+0100\n"
 "Last-Translator: reminder contributors\n"
 "Language-Team: German\n"
@@ -421,11 +421,15 @@ msgstr "Nicht abgeschlossenes {component} im gespeicherten Eintrag"
 #: ../packages/core/src/rewrite.ts:201
 msgid ""
 "this task starts on a date without a time, so its due date cannot have one"
-msgstr "Diese Aufgabe beginnt an einem Tag ohne Uhrzeit, deshalb darf auch ihr Fälligkeitsdatum keine haben"
+msgstr ""
+"Diese Aufgabe beginnt an einem Tag ohne Uhrzeit, deshalb darf auch ihr "
+"Fälligkeitsdatum keine haben"
 
 #: ../packages/core/src/rewrite.ts:202
 msgid "this task starts at a time of day, so its due date needs one too"
-msgstr "Diese Aufgabe beginnt zu einer Uhrzeit, deshalb braucht auch ihr Fälligkeitsdatum eine"
+msgstr ""
+"Diese Aufgabe beginnt zu einer Uhrzeit, deshalb braucht auch ihr "
+"Fälligkeitsdatum eine"
 
 #: ../packages/core/src/rewrite.ts:207
 msgid "a task cannot be due before it starts ({start})"
@@ -910,7 +914,7 @@ msgstr "Zeitzone {zone} unbekannt"
 #: src/frontends/cli/priorities.ts:60
 #: src/frontends/gui/calendar-view-model.ts:266
 #: src/frontends/gui/views/calendar.ts:101
-#: src/frontends/gui/views/calendar.ts:217 src/frontends/gui/views/tasks.ts:154
+#: src/frontends/gui/views/calendar.ts:217 src/frontends/gui/views/tasks.ts:153
 msgid "(no title)"
 msgstr "(ohne Titel)"
 
@@ -1063,7 +1067,7 @@ msgstr "Zu tun"
 
 #: src/frontends/gui/board-view-model.ts:104
 #: src/frontends/gui/views/preferences/board-controller.ts:133
-#: src/frontends/gui/views/tasks.ts:43
+#: src/frontends/gui/views/tasks.ts:41
 msgid "In progress"
 msgstr "In Bearbeitung"
 
@@ -1078,12 +1082,12 @@ msgstr "Unsortiert"
 
 #: src/frontends/gui/board-view-model.ts:161
 #: src/frontends/gui/board-view-model.ts:208
-#: src/frontends/gui/calendar-model.ts:65 src/frontends/gui/model.ts:183
+#: src/frontends/gui/calendar-model.ts:65 src/frontends/gui/model.ts:184
 #: src/frontends/gui/view-model.ts:121
 #: src/frontends/gui/views/preferences/controller.ts:113
 #: src/frontends/gui/views/preferences/controller.ts:162
 #: src/frontends/gui/views/preferences/controller.ts:172
-#: src/frontends/gui/views/tasks.ts:59 src/frontends/gui/views/tasks.ts:133
+#: src/frontends/gui/views/tasks.ts:57 src/frontends/gui/views/tasks.ts:132
 msgid "Untitled"
 msgstr "Ohne Titel"
 
@@ -1191,7 +1195,7 @@ msgid "Overdue"
 msgstr "Überfällig"
 
 #: src/frontends/gui/view-model.ts:101 src/frontends/gui/views/calendar.ts:175
-#: src/frontends/gui/window.ts:319
+#: src/frontends/gui/window.ts:327
 msgid "Today"
 msgstr "Heute"
 
@@ -1216,8 +1220,8 @@ msgid "no access"
 msgstr "kein Zugriff"
 
 #: src/frontends/gui/view-model.ts:138
-msgid "rate limited"
-msgstr "Anfragen begrenzt"
+msgid "rate limited until {time}"
+msgstr "Anfragen begrenzt bis {time}"
 
 #: src/frontends/gui/view-model.ts:140
 msgid "cannot be read"
@@ -1226,6 +1230,38 @@ msgstr "nicht lesbar"
 #: src/frontends/gui/view-model.ts:142
 msgid "could not be updated"
 msgstr "konnte nicht aktualisiert werden"
+
+#: src/frontends/gui/view-model.ts:178
+msgid "{date}, {time}"
+msgstr "{date}, {time}"
+
+#: src/frontends/gui/view-model.ts:196
+msgid "Not up to date: {reason} · data from {time}"
+msgstr "Nicht aktuell: {reason} · Stand {time}"
+
+#: src/frontends/gui/view-model.ts:197
+msgid "Not loaded: {reason}"
+msgstr "Nicht geladen: {reason}"
+
+#: src/frontends/gui/view-model.ts:202
+msgid "Updated {time}"
+msgstr "Aktualisiert: {time}"
+
+#: src/frontends/gui/view-model.ts:204
+msgid "Updating · data from {time}"
+msgstr "Wird aktualisiert · Stand {time}"
+
+#: src/frontends/gui/view-model.ts:204
+msgid "Loading…"
+msgstr "Wird geladen …"
+
+#: src/frontends/gui/view-model.ts:246
+msgid "Other sources"
+msgstr "Weitere Quellen"
+
+#: src/frontends/gui/view-model.ts:246
+msgid "All sources"
+msgstr "Alle Quellen"
 
 #: src/frontends/gui/views/board.ts:88
 msgid "Could not open the card: {message}"
@@ -1236,9 +1272,9 @@ msgid "Move to"
 msgstr "Verschieben nach"
 
 #: src/frontends/gui/views/board.ts:144 src/frontends/gui/views/board.ts:251
-#: src/frontends/gui/views/board.ts:409
+#: src/frontends/gui/views/board.ts:413
 #: src/frontends/gui/views/preferences/board.ts:31
-#: src/frontends/gui/window.ts:92
+#: src/frontends/gui/window.ts:93
 msgid "Board"
 msgstr "Board"
 
@@ -1250,7 +1286,7 @@ msgstr "Spalte"
 msgid "Column"
 msgstr "Spalte in der Quelle"
 
-#: src/frontends/gui/views/board.ts:150 src/frontends/gui/views/tasks.ts:77
+#: src/frontends/gui/views/board.ts:150 src/frontends/gui/views/tasks.ts:75
 msgid "Due"
 msgstr "Fällig"
 
@@ -1295,33 +1331,34 @@ msgstr "Ihre Karten erscheinen hier."
 msgid "Loading boards…"
 msgstr "Boards werden geladen …"
 
-#: src/frontends/gui/views/board.ts:294 src/frontends/gui/window.ts:310
+#: src/frontends/gui/views/board.ts:294 src/frontends/gui/views/overview.ts:40
+#: src/frontends/gui/views/overview.ts:45 src/frontends/gui/window.ts:318
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: src/frontends/gui/views/board.ts:409 src/frontends/gui/views/board.ts:453
+#: src/frontends/gui/views/board.ts:413 src/frontends/gui/views/board.ts:457
 msgid "Cannot load the board"
 msgstr "Das Board konnte nicht geladen werden"
 
-#: src/frontends/gui/views/board.ts:414
+#: src/frontends/gui/views/board.ts:418
 msgid "Connect an account with task lists or boards to see cards here."
 msgstr ""
 "Verbinden Sie ein Konto mit Aufgabenlisten oder Boards, damit hier Karten "
 "erscheinen."
 
-#: src/frontends/gui/views/board.ts:415
+#: src/frontends/gui/views/board.ts:419
 msgid "No card matches the filters."
 msgstr "Keine Karte passt zu den Filtern."
 
-#: src/frontends/gui/views/calendar.ts:71 src/frontends/gui/window.ts:320
+#: src/frontends/gui/views/calendar.ts:71 src/frontends/gui/window.ts:328
 msgid "Month"
 msgstr "Monat"
 
-#: src/frontends/gui/views/calendar.ts:72 src/frontends/gui/window.ts:321
+#: src/frontends/gui/views/calendar.ts:72 src/frontends/gui/window.ts:329
 msgid "Week"
 msgstr "Woche"
 
-#: src/frontends/gui/views/calendar.ts:73 src/frontends/gui/window.ts:322
+#: src/frontends/gui/views/calendar.ts:73 src/frontends/gui/window.ts:330
 msgid "Day"
 msgstr "Tag"
 
@@ -1340,7 +1377,7 @@ msgstr "Wo"
 #: src/frontends/gui/views/calendar.ts:114
 #: src/frontends/gui/views/calendar.ts:190
 #: src/frontends/gui/views/preferences/account-detail.ts:19
-#: src/frontends/gui/window.ts:82 src/frontends/gui/window.ts:316
+#: src/frontends/gui/window.ts:83 src/frontends/gui/window.ts:324
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -1352,15 +1389,15 @@ msgstr "Zeitzone"
 msgid "Open the original"
 msgstr "Im Original öffnen"
 
-#: src/frontends/gui/views/calendar.ts:173 src/frontends/gui/window.ts:317
+#: src/frontends/gui/views/calendar.ts:173 src/frontends/gui/window.ts:325
 msgid "Previous"
 msgstr "Zurück"
 
-#: src/frontends/gui/views/calendar.ts:174 src/frontends/gui/window.ts:318
+#: src/frontends/gui/views/calendar.ts:174 src/frontends/gui/window.ts:326
 msgid "Next"
 msgstr "Weiter"
 
-#: src/frontends/gui/views/calendar.ts:191 src/frontends/gui/window.ts:83
+#: src/frontends/gui/views/calendar.ts:191 src/frontends/gui/window.ts:84
 msgid "Events from your calendars will appear here."
 msgstr "Termine aus Ihren Kalendern erscheinen hier."
 
@@ -1372,11 +1409,19 @@ msgstr "Nichts an diesem Tag."
 msgid "Cannot load the calendar"
 msgstr "Der Kalender konnte nicht geladen werden"
 
-#: src/frontends/gui/views/overview.ts:60
-#: src/frontends/gui/views/overview.ts:75
+#: src/frontends/gui/views/overview.ts:46
+msgid "Sync"
+msgstr "Synchronisation"
+
+#: src/frontends/gui/views/overview.ts:67
+#: src/frontends/gui/views/overview.ts:82
 #: src/frontends/gui/views/preferences/board.ts:38
 msgid "Sources"
 msgstr "Quellen"
+
+#: src/frontends/gui/views/overview.ts:160
+msgid "Sign in"
+msgstr "Anmelden"
 
 #: src/frontends/gui/views/preferences/account-add.ts:14
 msgid ""
@@ -1519,9 +1564,9 @@ msgstr "Die Kalender deiner Desktop-Konten"
 msgid "System calendars added"
 msgstr "Systemkalender hinzugefügt"
 
-#: src/frontends/gui/views/preferences/accounts.ts:90
-#: src/frontends/gui/views/preferences/agent-access.ts:119
-#: src/frontends/gui/views/preferences/board.ts:192
+#: src/frontends/gui/views/preferences/accounts.ts:91
+#: src/frontends/gui/views/preferences/agent-access.ts:120
+#: src/frontends/gui/views/preferences/board.ts:197
 msgid "The configuration cannot be read"
 msgstr "Die Konfiguration kann nicht gelesen werden"
 
@@ -1564,8 +1609,8 @@ msgstr "Nichts ist erlaubt"
 msgid "Agents cannot change anything."
 msgstr "Agenten können nichts ändern."
 
-#: src/frontends/gui/views/preferences/agent-access.ts:104
 #: src/frontends/gui/views/preferences/agent-access.ts:105
+#: src/frontends/gui/views/preferences/agent-access.ts:106
 msgid "Revoke"
 msgstr "Widerrufen"
 
@@ -1687,7 +1732,7 @@ msgid "Same as everywhere"
 msgstr "Wie überall"
 
 #: src/frontends/gui/views/preferences/board.ts:56
-#: src/frontends/gui/views/preferences/board.ts:134
+#: src/frontends/gui/views/preferences/board.ts:139
 msgid "Show cards that are"
 msgstr "Karten zeigen, die …"
 
@@ -1695,28 +1740,28 @@ msgstr "Karten zeigen, die …"
 msgid "Nextcloud Deck, OpenProject or Zenkit"
 msgstr "Nextcloud Deck, OpenProject oder Zenkit"
 
-#: src/frontends/gui/views/preferences/board.ts:101
+#: src/frontends/gui/views/preferences/board.ts:105
 msgid "Default"
 msgstr "Standard"
 
-#: src/frontends/gui/views/preferences/board.ts:127
+#: src/frontends/gui/views/preferences/board.ts:132
 msgid "Show on the board"
 msgstr "Im Board zeigen"
 
-#: src/frontends/gui/views/preferences/board.ts:145
+#: src/frontends/gui/views/preferences/board.ts:150
 msgid "Enabled"
 msgstr "Aktiviert"
 
-#: src/frontends/gui/views/preferences/board.ts:146
+#: src/frontends/gui/views/preferences/board.ts:151
 msgid "Off: the source is not contacted and nothing of it is kept."
 msgstr ""
 "Aus: Die Quelle wird nicht kontaktiert und nichts von ihr wird gespeichert."
 
-#: src/frontends/gui/views/preferences/board.ts:156
+#: src/frontends/gui/views/preferences/board.ts:161
 msgid "Edit address and credential"
 msgstr "Adresse und Zugangsdaten bearbeiten"
 
-#: src/frontends/gui/views/preferences/board.ts:178
+#: src/frontends/gui/views/preferences/board.ts:183
 msgid "No board sources yet"
 msgstr "Noch keine Board-Quellen"
 
@@ -1802,7 +1847,7 @@ msgid "Saturday"
 msgstr "Samstag"
 
 #: src/frontends/gui/views/preferences/general.ts:51
-#: src/frontends/gui/window.ts:306
+#: src/frontends/gui/window.ts:314
 msgid "General"
 msgstr "Allgemein"
 
@@ -1854,85 +1899,89 @@ msgstr "Liste anlegen"
 msgid "List created"
 msgstr "Liste angelegt"
 
-#: src/frontends/gui/views/tasks.ts:42
+#: src/frontends/gui/views/tasks.ts:40
 msgid "Open"
 msgstr "Offen"
 
-#: src/frontends/gui/views/tasks.ts:44
+#: src/frontends/gui/views/tasks.ts:42
 msgid "Completed"
 msgstr "Erledigt"
 
-#: src/frontends/gui/views/tasks.ts:45
+#: src/frontends/gui/views/tasks.ts:43
 msgid "Cancelled"
 msgstr "Abgebrochen"
 
-#: src/frontends/gui/views/tasks.ts:46
+#: src/frontends/gui/views/tasks.ts:44
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/frontends/gui/views/tasks.ts:70
+#: src/frontends/gui/views/tasks.ts:68
 msgid "List"
 msgstr "Liste"
 
-#: src/frontends/gui/views/tasks.ts:79
+#: src/frontends/gui/views/tasks.ts:77
 msgid "Status"
 msgstr "Status"
 
-#: src/frontends/gui/views/tasks.ts:98 src/frontends/gui/views/tasks.ts:210
-#: src/frontends/gui/window.ts:87
+#: src/frontends/gui/views/tasks.ts:97 src/frontends/gui/views/tasks.ts:213
+#: src/frontends/gui/window.ts:88
 msgid "Tasks"
 msgstr "Aufgaben"
 
-#: src/frontends/gui/views/tasks.ts:99 src/frontends/gui/views/tasks.ts:212
-#: src/frontends/gui/window.ts:88
+#: src/frontends/gui/views/tasks.ts:98 src/frontends/gui/views/tasks.ts:215
+#: src/frontends/gui/window.ts:89
 msgid "Your reminders will appear here."
 msgstr "Deine Erinnerungen erscheinen hier."
 
-#: src/frontends/gui/views/tasks.ts:124
+#: src/frontends/gui/views/tasks.ts:123
 msgid "This task was changed elsewhere. Reloading it."
 msgstr "Diese Aufgabe wurde anderswo geändert. Sie wird neu geladen."
 
-#: src/frontends/gui/views/tasks.ts:125
+#: src/frontends/gui/views/tasks.ts:124
 msgid "Changing this list is not allowed."
 msgstr "Diese Liste darf nicht geändert werden."
 
-#: src/frontends/gui/views/tasks.ts:127
+#: src/frontends/gui/views/tasks.ts:126
 msgid "Could not save: {message}"
 msgstr "Speichern fehlgeschlagen: {message}"
 
-#: src/frontends/gui/views/tasks.ts:202
+#: src/frontends/gui/views/tasks.ts:187
+msgid "Sign in again"
+msgstr "Neu anmelden"
+
+#: src/frontends/gui/views/tasks.ts:205
 msgid "Completed ({count})"
 msgstr "Erledigt ({count})"
 
-#: src/frontends/gui/views/tasks.ts:212
+#: src/frontends/gui/views/tasks.ts:215
 msgid "Every list is hidden."
 msgstr "Alle Listen sind ausgeblendet."
 
-#: src/frontends/gui/views/tasks.ts:232
+#: src/frontends/gui/views/tasks.ts:235
 msgid "Cannot load tasks"
 msgstr "Aufgaben konnten nicht geladen werden"
 
-#: src/frontends/gui/window.ts:93
+#: src/frontends/gui/window.ts:94
 msgid "Your reminders as cards will appear here."
 msgstr "Ihre Erinnerungen als Karten erscheinen hier."
 
-#: src/frontends/gui/window.ts:145 src/frontends/gui/window.ts:311
+#: src/frontends/gui/window.ts:146 src/frontends/gui/window.ts:319
 msgid "Preferences"
 msgstr "Einstellungen"
 
-#: src/frontends/gui/window.ts:146 src/frontends/gui/window.ts:312
+#: src/frontends/gui/window.ts:147 src/frontends/gui/window.ts:320
 msgid "Keyboard Shortcuts"
 msgstr "Tastenkürzel"
 
-#: src/frontends/gui/window.ts:147
+#: src/frontends/gui/window.ts:148
 msgid "About reminder"
 msgstr "Über reminder"
 
-#: src/frontends/gui/window.ts:148
+#: src/frontends/gui/window.ts:149
 msgid "Main Menu"
 msgstr "Hauptmenü"
 
-#: src/frontends/gui/window.ts:313
+#: src/frontends/gui/window.ts:321
 msgid "Quit"
 msgstr "Beenden"
 
