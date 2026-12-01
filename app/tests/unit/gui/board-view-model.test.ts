@@ -291,6 +291,12 @@ export default async () => {
       expect(detail.url).toBe('https://boards.example.org/b/relaunch/card/a');
     });
 
+    await it('leaves out the status value a task list uses as its column', async () => {
+      const snap = snapshot([{ ...board([card('a', 'NEEDS-ACTION')]), type: 'vtodo' }]);
+      const detail = boardCardDetail(snap.boards[0].cards[0], snap.boards[0]);
+      expect(detail.sourceColumn).toBe('');
+    });
+
     await it('locks a card only where another board could be written', async () => {
       const readOnly = snapshot([board([card('a', 'To do')])]);
       expect(buildBoardColumns(readOnly, DEFAULT_BOARD_FILTERS, NOW)[1].cards[0].readOnly).toBe(false);
