@@ -5,6 +5,7 @@ import type Gtk from '@girs/gtk-4.0';
 
 import { createAccountsPage } from './accounts.ts';
 import { createLocalListAdd } from './local-list-add.ts';
+import { createLocalListUse } from './local-list-use.ts';
 import { createAgentAccessPage } from './agent-access.ts';
 import { createBoardPage } from './board.ts';
 import type { PreferencesEnv } from './controller.ts';
@@ -50,7 +51,9 @@ export function presentPreferences(
   }
   if (page && pages.some((entry) => entry.page.name === page)) dialog.set_visible_page_name(page);
   dialog.present(parent);
-  // Dev hook for screenshots: `REMINDER_APP_PREFS=local-list` opens the form itself.
+  // Dev hooks for screenshots: `REMINDER_APP_PREFS=local-list` opens the form itself,
+  // `=local-list-use` the picker of existing lists.
   if (page === 'local-list') dialog.push_subpage(createLocalListAdd(ctx));
+  if (page === 'local-list-use') dialog.push_subpage(createLocalListUse(ctx));
   return dialog;
 }

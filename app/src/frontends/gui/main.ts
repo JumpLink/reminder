@@ -9,6 +9,7 @@
 import Gtk from '@girs/gtk-4.0';
 import system from 'system';
 import { AdwaitaApp, readAppDevHooks, runApplication } from '@gjsify/adwaita-app';
+import { createEdsBackend } from '@gjsify/pim/eds';
 import { initI18n as initWidgetI18n } from '@gjsify/adwaita-extended';
 
 import { _, errorMessage } from '@reminder/core';
@@ -111,6 +112,8 @@ function createServices(window: MainWindow) {
     boards: () => current?.boards ?? [],
     boardProblems: () => current?.boardProblems ?? [],
     rebuild: start,
+    // Asked fresh each time: a list made in another app since startup should be on offer.
+    ...(demo ? {} : { systemLists: () => createEdsBackend().listCalendars() }),
   };
   // The week start and week numbers are read when the calendar lays out, so it does that once
   // the dialog is gone rather than on the next step through the months.

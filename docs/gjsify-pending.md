@@ -24,3 +24,4 @@ list below.
 | gjsify PR | Package | What Reminder gets |
 |---|---|---|
 | [#2766](https://github.com/gjsify/gjsify/pull/2766) | `@gjsify/adwaita-extended` | A click on a board card opens its detail. The column forwarded the card widget instead of its id, so nothing opened. |
+| [#2767](https://github.com/gjsify/gjsify/pull/2767) | `@gjsify/pim` | `CalendarInfo.local` marks EDS lists kept on this computer, so *Use existing list* offers them. Until then that page lists nothing; on the bump drop `SystemCalendar` in `preferences/controller.ts`. |

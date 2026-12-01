@@ -7,6 +7,7 @@ import { _, errorMessage } from '@reminder/core';
 
 import { createAccountAdd } from './account-add.ts';
 import { createLocalListAdd } from './local-list-add.ts';
+import { createLocalListUse } from './local-list-use.ts';
 import { createAccountDetail } from './account-detail.ts';
 import { accountRows, addSystemAccounts, canAddSystemAccounts } from './controller.ts';
 import type { PageContext, PrefsPage } from './page-context.ts';
@@ -43,6 +44,11 @@ export function createAccountsPage(ctx: PageContext): PrefsPage {
   const local = addRow(_('Create local list'), _('A task list kept as files on this computer'));
   local.connect('activated', () => ctx.dialog.push_subpage(createLocalListAdd(ctx)));
   add.add(local);
+
+  const existing = addRow(_('Use existing list'), _('A task list other apps on this computer keep'));
+  existing.set_visible(ctx.env.systemLists !== undefined);
+  existing.connect('activated', () => ctx.dialog.push_subpage(createLocalListUse(ctx)));
+  add.add(existing);
 
   const system = addRow(_('Add system calendars'), _('The calendars of your desktop accounts'));
   system.connect('activated', () => {
