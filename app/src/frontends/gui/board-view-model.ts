@@ -208,7 +208,9 @@ export function boardCardDetail(card: Card, board: LoadedBoard): BoardCardDetail
     title: card.title === '' ? _('Untitled') : card.title,
     sourceLabel: board.board.title,
     colour: boardColour(board),
-    sourceColumn: card.sourceColumn,
+    // A task list's columns are RFC 5545 status values (NEEDS-ACTION …): protocol words no task app
+    // shows its users. The lane already says the same thing in theirs.
+    sourceColumn: board.type === 'vtodo' ? '' : card.sourceColumn,
     lane,
     laneTitle: laneTitle(lane),
     due: boardDueDate(card.due),
