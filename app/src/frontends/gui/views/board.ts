@@ -315,8 +315,8 @@ export function createBoardView(toast: BoardToast): BoardView {
     pane.present(buildDetail(detail, toast, offer), detail.title);
   };
 
-  onSignal(board, 'card-activated', (id: string) => showDetail(id));
-  onSignal(board, 'card-move-requested', (id: string, columnId: string, position: number) => {
+  onSignal(board, 'card-activated', (_self, id: string) => showDetail(id));
+  onSignal(board, 'card-move-requested', (_self, id: string, columnId: string, position: number) => {
     const lane = columnId as BoardViewLane;
     const keys = (drawn.find((column) => column.id === columnId)?.cards ?? []).map((card) => card.id);
     void requestMove(id, lane, columnPosition(keys, id, position));
