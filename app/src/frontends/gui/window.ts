@@ -29,6 +29,7 @@ import type { GuiSettings } from './settings.ts';
 import type { BoardModel } from './board-model.ts';
 import type { CalendarModel } from './calendar-model.ts';
 import { CALENDAR_MODES, isCalendarMode } from './calendar-view-model.ts';
+import { buildSyncRows } from './view-model.ts';
 import type { TasksModel } from './model.ts';
 import { createBoardView, type BoardView } from './views/board.ts';
 import { createCalendarView, type CalendarView } from './views/calendar.ts';
@@ -67,6 +68,7 @@ export class MainWindow extends Adw.ApplicationWindow {
   private service: SyncService | null = null;
   private handlersConnected = false;
   private unsubscribe: (() => void) | null = null;
+  private keepOverviewOpen = false;
   /** Set by `main.ts`, which owns what the preferences need. */
   onPreferences: (() => void) | null = null;
 
@@ -180,6 +182,7 @@ export class MainWindow extends Adw.ApplicationWindow {
     this.tasks.setSizeClass(next);
     this.board.setSizeClass(next);
     this.calendar.setSizeClass(next);
+    if (this.keepOverviewOpen && this.overview.button.visible) this.overview.button.set_active(true);
   }
 
   /**
@@ -195,10 +198,17 @@ export class MainWindow extends Adw.ApplicationWindow {
     this.tasks.setModel(model, this.hidden);
     this.board.setModel(board);
     this.calendar.setModel(calendar, settings, this.hidden);
-    this.unsubscribe = model.subscribe(() => {
+    const showSync = (): void =>
+      this.overview.setSync(buildSyncRows([...model.syncStatus(), ...board.syncStatus()], new Date()));
+    const offTasks = model.subscribe(() => {
       this.overview.setSources(model.calendars(), this.hidden);
-      this.overview.setBanner(this.tasks.syncProblems());
+      showSync();
     });
+    const offBoard = board.subscribe(showSync);
+    this.unsubscribe = () => {
+      offTasks();
+      offBoard();
+    };
     if (!this.handlersConnected) {
       this.handlersConnected = true;
       this.connect('close-request', () => {
@@ -226,6 +236,15 @@ export class MainWindow extends Adw.ApplicationWindow {
   }
 
   /** `REMINDER_APP_CARD=1`: the board's first card detail, so a screenshot shows the pane. */
+  /**
+   * Opens the source overview, for screenshots. Every size-class change rebuilds the container and
+   * closes it, so the wish is kept and applied again after each one; docked, it is shown anyway.
+   */
+  openOverview(): void {
+    this.keepOverviewOpen = true;
+    if (this.overview.button.visible) this.overview.button.set_active(true);
+  }
+
   openFirstCard(): boolean {
     return this.board.openFirstCard();
   }

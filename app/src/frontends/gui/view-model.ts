@@ -135,7 +135,7 @@ export function stateLabel(state: SyncState): string | null {
     case 'no-access':
       return _('no access');
     case 'rate-limited':
-      return _('rate limited');
+      return fmt(_('rate limited until {time}'), { time: hhmm(new Date(state.retryAt)) });
     case 'unreadable':
       return _('cannot be read');
     case 'stale':
@@ -156,4 +156,97 @@ export function describeSyncProblems(
     if (label !== null) parts.push(`${name}: ${label}`);
   }
   return parts.length === 0 ? null : fmt(_('Not up to date — {sources}'), { sources: parts.join(', ') });
+}
+
+/** One source in the overview's sync list. */
+export interface SyncRow {
+  name: string;
+  /** What state the source is in and how old its data is. */
+  text: string;
+  /** Not current: the row gets the warning icon. */
+  problem: boolean;
+  /** 401: only signing in again helps, so the window offers that. */
+  signIn: boolean;
+}
+
+/** A clock time for today, a date and time for any other day. */
+export function syncTime(iso: string, now: Date): string {
+  const d = new Date(iso);
+  const sameDay =
+    d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  if (sameDay) return hhmm(d);
+  return fmt(_('{date}, {time}'), {
+    date: d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
+    time: hhmm(d),
+  });
+}
+
+/** The subtitle of a source's row: when it was last updated, or why it is not up to date. */
+export function describeSourceStatus(
+  status: SourceStatus | null,
+  now: Date,
+): { text: string; problem: boolean } {
+  const since = status?.lastSuccessAt ? syncTime(status.lastSuccessAt, now) : null;
+  const label = status ? stateLabel(status.state) : null;
+  if (label !== null) {
+    const reason =
+      status?.state.kind === 'no-access' && status.state.reason ? `${label} (${status.state.reason})` : label;
+    return {
+      text: since
+        ? fmt(_('Not up to date: {reason} · data from {time}'), { reason, time: since })
+        : fmt(_('Not loaded: {reason}'), { reason }),
+      problem: true,
+    };
+  }
+  if (status?.state.kind === 'current' && since)
+    return { text: fmt(_('Updated {time}'), { time: since }), problem: false };
+  return {
+    text: since ? fmt(_('Updating · data from {time}'), { time: since }) : _('Loading…'),
+    problem: false,
+  };
+}
+
+export interface SyncSourceInfo {
+  name: string;
+  /** Account or board source, so two lists called "Tasks" can be told apart. */
+  context?: string | null;
+  status: SourceStatus | null;
+}
+
+/**
+ * The overview's sync list: one row per source that is not up to date, then one row for all the
+ * others — a row per healthy source would only repeat the source list above it.
+ */
+export function buildSyncRows(sources: readonly SyncSourceInfo[], now: Date): SyncRow[] {
+  const rows: SyncRow[] = [];
+  const healthy: (SourceStatus | null)[] = [];
+  for (const { name, context, status } of sources) {
+    const described = describeSourceStatus(status, now);
+    if (!described.problem) {
+      healthy.push(status);
+      continue;
+    }
+    rows.push({
+      name,
+      text: context ? `${context} · ${described.text}` : described.text,
+      problem: true,
+      signIn: status?.state.kind === 'auth-rejected',
+    });
+  }
+  if (healthy.length === 0) return rows;
+  const settled = healthy.every((status) => status?.state.kind === 'current');
+  const times = healthy.map((status) => status?.lastSuccessAt ?? null);
+  // The oldest data decides what "updated" means for the group; one source never loaded means none.
+  const oldest = times.includes(null) ? null : [...(times as string[])].sort()[0];
+  const summary: SourceStatus = {
+    state: settled ? { kind: 'current' } : { kind: 'pending' },
+    lastSuccessAt: oldest,
+  };
+  rows.push({
+    name: rows.length > 0 ? _('Other sources') : _('All sources'),
+    text: describeSourceStatus(summary, now).text,
+    problem: false,
+    signIn: false,
+  });
+  return rows;
 }

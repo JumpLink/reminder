@@ -54,6 +54,8 @@ export interface BoardModel {
   refresh(card?: CardRef): void;
   /** What `moveCard` and friends need — grants plus the source behind an id. */
   write(): BoardWriteContext;
+  /** Every bound board, with its last sync state (null before the first answer). */
+  syncStatus(): { name: string; context: string; status: SourceStatus | null }[];
 }
 
 const idOf = (binding: BoardBinding): string => `${binding.key.account}\n${binding.key.source}`;
@@ -64,6 +66,7 @@ export function createBoardModel(deps: BoardModelDeps): BoardModel {
   const loaded = new Map<string, LoadedBoard>();
   const failed = new Map<string, BoardProblem>();
   const answered = new Set<string>();
+  const statuses = new Map<string, SourceStatus>();
   const listeners = new Set<() => void>();
   const notify = (): void => {
     for (const listener of listeners) listener();
@@ -111,6 +114,7 @@ export function createBoardModel(deps: BoardModelDeps): BoardModel {
     }
     // `pending` is the state before the first attempt finished — it is not an answer.
     if (status.state.kind !== 'pending') answered.add(idOf(binding));
+    statuses.set(idOf(binding), status);
     note(binding, status);
     notify();
   });
@@ -150,5 +154,11 @@ export function createBoardModel(deps: BoardModelDeps): BoardModel {
         source: (id) => boards.find((binding) => binding.entry.info.id === id)?.entry.source,
       };
     },
+    syncStatus: () =>
+      boards.map((binding) => ({
+        name: labelOf(binding),
+        context: binding.entry.info.id,
+        status: statuses.get(idOf(binding)) ?? null,
+      })),
   };
 }

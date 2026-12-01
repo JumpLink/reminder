@@ -64,3 +64,6 @@ export const CALENDAR_MODE_HOOK = `${DEV_HOOK_PREFIX}_CALENDAR_MODE`;
  * no desktop preference to follow, so this is the only way to shoot the dark listing images.
  */
 export const SCHEME_HOOK = `${DEV_HOOK_PREFIX}_SCHEME`;
+
+/** `REMINDER_APP_OVERVIEW=1` opens the source overview where it is not docked, for screenshots. */
+export const OVERVIEW_HOOK = `${DEV_HOOK_PREFIX}_OVERVIEW`;
