@@ -30,7 +30,7 @@ exists: [ADR 0003](docs/adr/0003-managing-reminders-in-place.md).
 
 | Package | What | May import |
 |---|---|---|
-| `@gjsify/pim`, `@gjsify/http-client`, `@gjsify/adwaita-extended`, `@gjsify/calendar-layout`, `@gjsify/recurrence` | incubated here, now published from gjsify (exact pins). Changes go to gjsify, then a version bump here. pim and adwaita-extended ship their catalogues in `po/`; `app/dev/i18n.sh compile` uses them | — |
+| `@gjsify/pim`, `@gjsify/http-client`, `@gjsify/adwaita-extended`, `@gjsify/calendar-layout`, `@gjsify/recurrence` | incubated here, now published from gjsify (exact pins). Changes go to gjsify; work here goes on against a `gjsify link`ed checkout until the release and the bump — [docs/gjsify-pending.md](docs/gjsify-pending.md) lists what waits. pim and adwaita-extended ship their catalogues in `po/`; `app/dev/i18n.sh compile` uses them | — |
 | `@reminder/core` | types, errors, iCalendar, grants, routing, config model, read + create + update, sync service (`sync/`: states, schedule, back-off); re-exports the port from `@gjsify/pim` | the root of `@gjsify/pim` only (`types: []`) |
 | `@reminder/deck` | `BoardSource` for Nextcloud Deck, read-only, board ETag as change token | `@reminder/core`, `@gjsify/http-client` |
 | `@reminder/cache-fs` | `CacheStore` driver: files under `$XDG_CACHE_HOME`, atomic writes ([ADR 0010](docs/adr/0010-cache-and-synchronisation.md)) | `@reminder/core`, `node:*` |
