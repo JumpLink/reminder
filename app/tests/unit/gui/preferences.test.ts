@@ -15,10 +15,12 @@ import {
   addGrant,
   collectionRows,
   grantRows,
+  localListChoices,
   removeAccount,
   removeGrant,
   setCollectionEnabled,
   targetChoices,
+  useLocalList,
   validateCaldav,
   type PreferencesEnv,
 } from '../../../src/frontends/gui/views/preferences/controller.ts';
@@ -173,6 +175,50 @@ export default async () => {
       expect(validateCaldav({ ...input, url: 'nonsense' }) !== null).toBe(true);
       expect(validateCaldav({ ...input, password: '' }) !== null).toBe(true);
       expect((await addCaldavAccount(env, { ...input, password: '' })).ok).toBe(false);
+    });
+
+    await it('offers only the task lists kept on this computer, and marks the ones in use', async () => {
+      const system = [
+        { ...list('local-a', 'Errands'), local: true },
+        { ...list('local-b', 'Shopping'), local: true },
+        list('remote', 'Team'),
+        { ...list('local-cal', 'Birthdays', 'event'), local: true },
+      ];
+      const none = parseConfig({
+        backend: 'caldav',
+        caldav: { url: 'https://dav.example.org/', username: 'u' },
+      });
+      expect(
+        localListChoices(none, system)
+          .map((c) => `${c.name}:${c.inUse}`)
+          .join(),
+      ).toBe('Errands:false,Shopping:false');
+      const shown = parseConfig({ accounts: [{ id: 'system', backend: 'eds' }], disabled: ['local-b'] });
+      expect(
+        localListChoices(shown, system)
+          .map((c) => `${c.name}:${c.inUse}`)
+          .join(),
+      ).toBe('Errands:true,Shopping:false');
+    });
+
+    await it('adds the system account with only the chosen list, or enables it in an existing one', async () => {
+      const system = [
+        { ...list('local-a', 'Errands'), local: true },
+        list('remote', 'Team'),
+        list('cal', 'Calendar', 'event'),
+      ];
+      const { env, store, rebuilds } = setup();
+      store.save(parseConfig({ accounts: [{ id: 'work', backend: 'vdir' }] }));
+      expect((await useLocalList(env, system, 'local-a')).ok).toBe(true);
+      const added = store.read();
+      expect(added.accounts.map((a) => `${a.id}:${a.backend}`).join()).toBe('work:vdir,system:eds');
+      expect([...added.disabled].sort().join()).toBe('system:cal,system:remote');
+      expect(rebuilds()).toBe(1);
+
+      store.save({ ...added, disabled: ['system:local-a', 'system:remote'] });
+      expect((await useLocalList(env, system, 'local-a')).ok).toBe(true);
+      expect(store.read().disabled.join()).toBe('system:remote');
+      expect(store.read().accounts.length).toBe(2);
     });
 
     await it('removing an account clears its cache and password and refuses the last one', async () => {

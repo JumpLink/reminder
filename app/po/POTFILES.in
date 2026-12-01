@@ -101,6 +101,7 @@ src/frontends/gui/views/preferences/controller.ts
 src/frontends/gui/views/preferences/general.ts
 src/frontends/gui/views/preferences/index.ts
 src/frontends/gui/views/preferences/local-list-add.ts
+src/frontends/gui/views/preferences/local-list-use.ts
 src/frontends/gui/views/preferences/page-context.ts
 src/frontends/gui/views/tasks.ts
 src/frontends/gui/window.blp

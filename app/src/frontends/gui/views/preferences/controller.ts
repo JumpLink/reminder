@@ -21,6 +21,7 @@ import {
   targetOfCacheKey,
   type AccountConfig,
   type CacheStore,
+  type CalendarInfo,
   type Capability,
   type ItemKind,
   type ReminderConfig,
@@ -62,6 +63,11 @@ export interface PreferencesEnv {
   boardProblems(): readonly BoardProblem[];
   /** Rebuild sync and backends from the saved config; resolves when the new service is running. */
   rebuild(): Promise<void>;
+  /**
+   * Every calendar and task list of the system's store (EDS), configured or not. Absent where there
+   * is none to ask: demo mode, or a platform without EDS.
+   */
+  systemLists?(): Promise<readonly CalendarInfo[]>;
 }
 
 export type Outcome = { ok: true; id?: string } | { ok: false; message: string };
@@ -357,6 +363,62 @@ export function validateLocalList(input: LocalListInput): string | null {
  * Create a local task list in the vdir directory, and the `vdir` account that serves it when the
  * configuration has none yet. The directory is the person's data: the list is a folder of `.ics`.
  */
+// `local` comes with @gjsify/pim after gjsify#2767; until that release the field is absent and no
+// list is on offer. Drop this widening with the bump (docs/gjsify-pending.md).
+type SystemCalendar = CalendarInfo & { local?: boolean };
+
+export interface LocalListChoice {
+  uid: string;
+  name: string;
+  /** Already shown here: the system account exists and this list is not disabled. */
+  inUse: boolean;
+}
+
+/** The task lists the system keeps on this computer (EDS "On This Computer"), shared with other apps. */
+export function localListChoices(
+  config: ReminderConfig,
+  calendars: readonly SystemCalendar[],
+): LocalListChoice[] {
+  const system = config.accounts.find((a) => a.backend === 'eds');
+  return calendars
+    .filter((c) => c.kind === 'reminder' && c.local === true)
+    .map((c) => ({
+      uid: c.uid,
+      name: c.name || _('Untitled'),
+      inUse: system !== undefined && !config.disabled.includes(targetOf(config, system.id, c.uid)),
+    }))
+    .sort((a, b) => byText(a.name, b.name) || byText(a.uid, b.uid));
+}
+
+/**
+ * Show one existing local list. Without a system account yet, one is added with every OTHER system
+ * calendar disabled: the person picked a list, not the whole desktop. With one, the list is enabled.
+ */
+export function useLocalList(
+  env: PreferencesEnv,
+  calendars: readonly CalendarInfo[],
+  uid: string,
+): Promise<Outcome> {
+  return change(env, async (config) => {
+    const system = config.accounts.find((a) => a.backend === 'eds');
+    if (system !== undefined)
+      return withDisabled(
+        config,
+        await setSourceEnabled(config.accounts, config.disabled, targetOf(config, system.id, uid), true),
+      );
+    const id = accountIdFor(
+      'system',
+      config.accounts.map((a) => a.id),
+    );
+    const next = withAccount(config, edsAccount(id));
+    const others = calendars
+      .filter((c) => c.uid !== uid)
+      .map((c) => targetOf(next, id, c.uid))
+      .filter((t) => !next.disabled.includes(t));
+    return withDisabled(next, [...next.disabled, ...others]);
+  });
+}
+
 export async function createLocalList(env: PreferencesEnv, input: LocalListInput): Promise<Outcome> {
   const problem = validateLocalList(input);
   if (problem !== null) return { ok: false, message: problem };

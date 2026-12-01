@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: reminder\n"
 "Report-Msgid-Bugs-To: https://github.com/JumpLink/reminder/issues\n"
-"POT-Creation-Date: 2026-12-01 17:48+0100\n"
+"POT-Creation-Date: 2026-12-01 21:16+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1025,31 +1025,32 @@ msgstr ""
 #: src/frontends/gui/board-view-model.ts:208
 #: src/frontends/gui/calendar-model.ts:65 src/frontends/gui/model.ts:184
 #: src/frontends/gui/view-model.ts:121
-#: src/frontends/gui/views/preferences/controller.ts:113
-#: src/frontends/gui/views/preferences/controller.ts:162
-#: src/frontends/gui/views/preferences/controller.ts:172
+#: src/frontends/gui/views/preferences/controller.ts:119
+#: src/frontends/gui/views/preferences/controller.ts:168
+#: src/frontends/gui/views/preferences/controller.ts:178
+#: src/frontends/gui/views/preferences/controller.ts:387
 #: src/frontends/gui/views/tasks.ts:57 src/frontends/gui/views/tasks.ts:132
 msgid "Untitled"
 msgstr ""
 
-#: src/frontends/gui/board-view-model.ts:314
+#: src/frontends/gui/board-view-model.ts:316
 #: src/frontends/gui/views/preferences/board-controller.ts:144
 msgid "Assigned to me"
 msgstr ""
 
-#: src/frontends/gui/board-view-model.ts:316
+#: src/frontends/gui/board-view-model.ts:318
 msgid "I am watching"
 msgstr ""
 
-#: src/frontends/gui/board-view-model.ts:318
+#: src/frontends/gui/board-view-model.ts:320
 msgid "Everyone"
 msgstr ""
 
-#: src/frontends/gui/board-view-model.ts:332
+#: src/frontends/gui/board-view-model.ts:334
 msgid "Without done"
 msgstr ""
 
-#: src/frontends/gui/board-view-model.ts:378
+#: src/frontends/gui/board-view-model.ts:380
 msgid "Some boards are missing — {sources}"
 msgstr ""
 
@@ -1104,11 +1105,11 @@ msgstr ""
 msgid "Not up to date — {sources}"
 msgstr ""
 
-#: src/frontends/gui/main.ts:75
+#: src/frontends/gui/main.ts:77
 msgid "No calendar backend could be set up."
 msgstr ""
 
-#: src/frontends/gui/main.ts:151
+#: src/frontends/gui/main.ts:156
 msgid "Calendar events and reminders from your existing calendars."
 msgstr ""
 
@@ -1130,7 +1131,7 @@ msgid "Overdue"
 msgstr ""
 
 #: src/frontends/gui/view-model.ts:101 src/frontends/gui/views/calendar.ts:175
-#: src/frontends/gui/window.ts:327
+#: src/frontends/gui/window.ts:338
 msgid "Today"
 msgstr ""
 
@@ -1209,7 +1210,7 @@ msgstr ""
 #: src/frontends/gui/views/board.ts:144 src/frontends/gui/views/board.ts:251
 #: src/frontends/gui/views/board.ts:413
 #: src/frontends/gui/views/preferences/board.ts:31
-#: src/frontends/gui/window.ts:93
+#: src/frontends/gui/window.ts:94
 msgid "Board"
 msgstr ""
 
@@ -1267,7 +1268,7 @@ msgid "Loading boards…"
 msgstr ""
 
 #: src/frontends/gui/views/board.ts:294 src/frontends/gui/views/overview.ts:40
-#: src/frontends/gui/views/overview.ts:45 src/frontends/gui/window.ts:318
+#: src/frontends/gui/views/overview.ts:45 src/frontends/gui/window.ts:329
 msgid "Refresh"
 msgstr ""
 
@@ -1283,15 +1284,15 @@ msgstr ""
 msgid "No card matches the filters."
 msgstr ""
 
-#: src/frontends/gui/views/calendar.ts:71 src/frontends/gui/window.ts:328
+#: src/frontends/gui/views/calendar.ts:71 src/frontends/gui/window.ts:339
 msgid "Month"
 msgstr ""
 
-#: src/frontends/gui/views/calendar.ts:72 src/frontends/gui/window.ts:329
+#: src/frontends/gui/views/calendar.ts:72 src/frontends/gui/window.ts:340
 msgid "Week"
 msgstr ""
 
-#: src/frontends/gui/views/calendar.ts:73 src/frontends/gui/window.ts:330
+#: src/frontends/gui/views/calendar.ts:73 src/frontends/gui/window.ts:341
 msgid "Day"
 msgstr ""
 
@@ -1310,7 +1311,7 @@ msgstr ""
 #: src/frontends/gui/views/calendar.ts:114
 #: src/frontends/gui/views/calendar.ts:190
 #: src/frontends/gui/views/preferences/account-detail.ts:19
-#: src/frontends/gui/window.ts:83 src/frontends/gui/window.ts:324
+#: src/frontends/gui/window.ts:84 src/frontends/gui/window.ts:335
 msgid "Calendar"
 msgstr ""
 
@@ -1322,15 +1323,15 @@ msgstr ""
 msgid "Open the original"
 msgstr ""
 
-#: src/frontends/gui/views/calendar.ts:173 src/frontends/gui/window.ts:325
+#: src/frontends/gui/views/calendar.ts:173 src/frontends/gui/window.ts:336
 msgid "Previous"
 msgstr ""
 
-#: src/frontends/gui/views/calendar.ts:174 src/frontends/gui/window.ts:326
+#: src/frontends/gui/views/calendar.ts:174 src/frontends/gui/window.ts:337
 msgid "Next"
 msgstr ""
 
-#: src/frontends/gui/views/calendar.ts:191 src/frontends/gui/window.ts:84
+#: src/frontends/gui/views/calendar.ts:191 src/frontends/gui/window.ts:85
 msgid "Events from your calendars will appear here."
 msgstr ""
 
@@ -1346,13 +1347,13 @@ msgstr ""
 msgid "Sync"
 msgstr ""
 
-#: src/frontends/gui/views/overview.ts:67
-#: src/frontends/gui/views/overview.ts:82
+#: src/frontends/gui/views/overview.ts:69
+#: src/frontends/gui/views/overview.ts:84
 #: src/frontends/gui/views/preferences/board.ts:38
 msgid "Sources"
 msgstr ""
 
-#: src/frontends/gui/views/overview.ts:160
+#: src/frontends/gui/views/overview.ts:162
 msgid "Sign in"
 msgstr ""
 
@@ -1390,7 +1391,7 @@ msgid "Account added"
 msgstr ""
 
 #: src/frontends/gui/views/preferences/account-add.ts:58
-#: src/frontends/gui/views/preferences/accounts.ts:36
+#: src/frontends/gui/views/preferences/accounts.ts:37
 msgid "Add CalDAV account"
 msgstr ""
 
@@ -1450,46 +1451,55 @@ msgstr ""
 msgid "The last account cannot be removed."
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:23
-#: src/frontends/gui/views/preferences/accounts.ts:27
+#: src/frontends/gui/views/preferences/accounts.ts:24
+#: src/frontends/gui/views/preferences/accounts.ts:28
 msgid "Accounts"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:28
+#: src/frontends/gui/views/preferences/accounts.ts:29
 msgid "Open an account to choose which calendars and task lists are kept."
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:37
+#: src/frontends/gui/views/preferences/accounts.ts:38
 #: src/frontends/gui/views/preferences/board.ts:66
 msgid "Not available in demo mode"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:37
+#: src/frontends/gui/views/preferences/accounts.ts:38
 msgid "Any server that speaks CalDAV"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:43
+#: src/frontends/gui/views/preferences/accounts.ts:44
 #: src/frontends/gui/views/preferences/local-list-add.ts:73
 msgid "Create local list"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:43
+#: src/frontends/gui/views/preferences/accounts.ts:44
 msgid "A task list kept as files on this computer"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:47
+#: src/frontends/gui/views/preferences/accounts.ts:48
+#: src/frontends/gui/views/preferences/local-list-use.ts:71
+msgid "Use existing list"
+msgstr ""
+
+#: src/frontends/gui/views/preferences/accounts.ts:48
+msgid "A task list other apps on this computer keep"
+msgstr ""
+
+#: src/frontends/gui/views/preferences/accounts.ts:53
 msgid "Add system calendars"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:47
+#: src/frontends/gui/views/preferences/accounts.ts:53
 msgid "The calendars of your desktop accounts"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:52
+#: src/frontends/gui/views/preferences/accounts.ts:58
 msgid "System calendars added"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/accounts.ts:91
+#: src/frontends/gui/views/preferences/accounts.ts:97
 #: src/frontends/gui/views/preferences/agent-access.ts:120
 #: src/frontends/gui/views/preferences/board.ts:197
 msgid "The configuration cannot be read"
@@ -1578,7 +1588,7 @@ msgid "Enter the server address, e.g. https://cloud.example.org/"
 msgstr ""
 
 #: src/frontends/gui/views/preferences/board-controller.ts:212
-#: src/frontends/gui/views/preferences/controller.ts:263
+#: src/frontends/gui/views/preferences/controller.ts:269
 msgid "Enter the user name."
 msgstr ""
 
@@ -1686,59 +1696,59 @@ msgstr ""
 msgid "No board sources yet"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:84
+#: src/frontends/gui/views/preferences/controller.ts:90
 msgid "Local lists"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:84
+#: src/frontends/gui/views/preferences/controller.ts:90
 msgid "System calendars"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:124
+#: src/frontends/gui/views/preferences/controller.ts:130
 msgid "Create events"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:126
+#: src/frontends/gui/views/preferences/controller.ts:132
 msgid "Create reminders"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:128
+#: src/frontends/gui/views/preferences/controller.ts:134
 msgid "Change reminders"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:130
+#: src/frontends/gui/views/preferences/controller.ts:136
 msgid "Move board cards"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:132
+#: src/frontends/gui/views/preferences/controller.ts:138
 msgid "Edit board cards"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:134
+#: src/frontends/gui/views/preferences/controller.ts:140
 msgid "Add board cards"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:259
+#: src/frontends/gui/views/preferences/controller.ts:265
 msgid "The address must start with https://"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:261
+#: src/frontends/gui/views/preferences/controller.ts:267
 msgid "Enter the server address, e.g. https://dav.example.org/"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:264
+#: src/frontends/gui/views/preferences/controller.ts:270
 msgid "Enter the password."
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:332
+#: src/frontends/gui/views/preferences/controller.ts:338
 msgid "The account is removed, but cleaning up failed: {message}"
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:350
+#: src/frontends/gui/views/preferences/controller.ts:356
 msgid "Enter a name for the list."
 msgstr ""
 
-#: src/frontends/gui/views/preferences/controller.ts:352
+#: src/frontends/gui/views/preferences/controller.ts:358
 msgid "The colour must look like #3584e4."
 msgstr ""
 
@@ -1768,7 +1778,7 @@ msgid "Saturday"
 msgstr ""
 
 #: src/frontends/gui/views/preferences/general.ts:51
-#: src/frontends/gui/window.ts:314
+#: src/frontends/gui/window.ts:325
 msgid "General"
 msgstr ""
 
@@ -1818,6 +1828,35 @@ msgstr ""
 msgid "List created"
 msgstr ""
 
+#: src/frontends/gui/views/preferences/local-list-use.ts:14
+msgid ""
+"Lists other apps on this computer keep too, such as GNOME To Do or Errands."
+msgstr ""
+
+#: src/frontends/gui/views/preferences/local-list-use.ts:30
+msgid "No task lists on this computer"
+msgstr ""
+
+#: src/frontends/gui/views/preferences/local-list-use.ts:30
+msgid "Create one here or in another app first."
+msgstr ""
+
+#: src/frontends/gui/views/preferences/local-list-use.ts:37
+msgid "Already shown"
+msgstr ""
+
+#: src/frontends/gui/views/preferences/local-list-use.ts:48
+msgid "List added"
+msgstr ""
+
+#: src/frontends/gui/views/preferences/local-list-use.ts:62
+msgid "Not available here"
+msgstr ""
+
+#: src/frontends/gui/views/preferences/local-list-use.ts:66
+msgid "The lists on this computer cannot be read"
+msgstr ""
+
 #: src/frontends/gui/views/tasks.ts:40
 msgid "Open"
 msgstr ""
@@ -1843,12 +1882,12 @@ msgid "Status"
 msgstr ""
 
 #: src/frontends/gui/views/tasks.ts:97 src/frontends/gui/views/tasks.ts:213
-#: src/frontends/gui/window.ts:88
+#: src/frontends/gui/window.ts:89
 msgid "Tasks"
 msgstr ""
 
 #: src/frontends/gui/views/tasks.ts:98 src/frontends/gui/views/tasks.ts:215
-#: src/frontends/gui/window.ts:89
+#: src/frontends/gui/window.ts:90
 msgid "Your reminders will appear here."
 msgstr ""
 
@@ -1880,27 +1919,27 @@ msgstr ""
 msgid "Cannot load tasks"
 msgstr ""
 
-#: src/frontends/gui/window.ts:94
+#: src/frontends/gui/window.ts:95
 msgid "Your reminders as cards will appear here."
 msgstr ""
 
-#: src/frontends/gui/window.ts:146 src/frontends/gui/window.ts:319
+#: src/frontends/gui/window.ts:147 src/frontends/gui/window.ts:330
 msgid "Preferences"
 msgstr ""
 
-#: src/frontends/gui/window.ts:147 src/frontends/gui/window.ts:320
+#: src/frontends/gui/window.ts:148 src/frontends/gui/window.ts:331
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: src/frontends/gui/window.ts:148
+#: src/frontends/gui/window.ts:149
 msgid "About reminder"
 msgstr ""
 
-#: src/frontends/gui/window.ts:149
+#: src/frontends/gui/window.ts:150
 msgid "Main Menu"
 msgstr ""
 
-#: src/frontends/gui/window.ts:321
+#: src/frontends/gui/window.ts:332
 msgid "Quit"
 msgstr ""
 
