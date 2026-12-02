@@ -363,10 +363,6 @@ export function validateLocalList(input: LocalListInput): string | null {
  * Create a local task list in the vdir directory, and the `vdir` account that serves it when the
  * configuration has none yet. The directory is the person's data: the list is a folder of `.ics`.
  */
-// `local` comes with @gjsify/pim after gjsify#2767; until that release the field is absent and no
-// list is on offer. Drop this widening with the bump (docs/gjsify-pending.md).
-type SystemCalendar = CalendarInfo & { local?: boolean };
-
 export interface LocalListChoice {
   uid: string;
   name: string;
@@ -377,7 +373,7 @@ export interface LocalListChoice {
 /** The task lists the system keeps on this computer (EDS "On This Computer"), shared with other apps. */
 export function localListChoices(
   config: ReminderConfig,
-  calendars: readonly SystemCalendar[],
+  calendars: readonly CalendarInfo[],
 ): LocalListChoice[] {
   const system = config.accounts.find((a) => a.backend === 'eds');
   return calendars
