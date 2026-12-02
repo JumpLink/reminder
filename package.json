@@ -17,5 +17,75 @@
     "build": "gjsify workspace reminder-cli build",
     "start": "gjsify workspace reminder-cli start",
     "test": "gjsify workspace reminder-cli test"
+  },
+  "devDependencies": {
+    "@gjsify/cli": "0.64.61",
+    "@gjsify/site": "0.64.61"
+  },
+  "gjsify": {
+    "site": {
+      "metainfo": "app/data/eu.jumplink.Reminder.metainfo.xml",
+      "base": "/reminder/",
+      "url": "https://jumplink.eu/reminder/",
+      "languages": [
+        "en",
+        "de"
+      ],
+      "defaultLanguage": "en",
+      "translations": "app/po",
+      "repository": "JumpLink/reminder",
+      "icon": "app/data/icons/hicolor/scalable/apps/eu.jumplink.Reminder.svg",
+      "downloads": [
+        {
+          "platform": "linux",
+          "format": "source",
+          "url": "https://github.com/JumpLink/reminder#install-and-build"
+        }
+      ],
+      "legalNotice": {
+        "statements": {
+          "de": "docs/legal-notice.de.md",
+          "en": "docs/legal-notice.md"
+        }
+      },
+      "privacy": {
+        "statements": {
+          "de": "docs/privacy.de.md",
+          "en": "docs/privacy.md"
+        },
+        "hostingPolicyUrl": "https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"
+      },
+      "developerUrl": "https://jumplink.eu/",
+      "relatedApps": [
+        {
+          "url": "https://jumplink.eu/curlew/"
+        },
+        {
+          "url": "https://jumplink.eu/beifahrer/"
+        },
+        {
+          "url": "https://jumplink.eu/steuererklaerung/"
+        }
+      ],
+      "support": [
+        {
+          "kind": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/JumpLink"
+        },
+        {
+          "kind": "Liberapay",
+          "url": "https://liberapay.com/JumpLink"
+        },
+        {
+          "kind": "PayPal",
+          "url": "https://paypal.me/JumpLink"
+        },
+        {
+          "kind": "sepa",
+          "name": "JumpLink - Pascal Garber",
+          "iban": "DE94100101232090324020"
+        }
+      ]
+    }
   }
 }

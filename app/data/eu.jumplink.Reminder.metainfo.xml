@@ -17,7 +17,7 @@
     <p>A command line tool and an MCP server for AI assistants come with it. Assistants can only read, unless you grant a specific write for a specific calendar or board.</p>
     <p xml:lang="de">Ein Kommandozeilenwerkzeug und ein MCP-Server für KI-Assistenten gehören dazu. Assistenten dürfen nur lesen, solange du nicht ein bestimmtes Schreiben für einen bestimmten Kalender oder ein bestimmtes Board freigibst.</p>
   </description>
-  <url type="homepage">https://github.com/JumpLink/reminder</url>
+  <url type="homepage">https://jumplink.eu/reminder/</url>
   <url type="vcs-browser">https://github.com/JumpLink/reminder</url>
   <url type="bugtracker">https://github.com/JumpLink/reminder/issues</url>
   <launchable type="desktop-id">eu.jumplink.Reminder.desktop</launchable>
@@ -80,6 +80,7 @@
     <release version="0.1.0" date="2026-11-19">
       <description>
         <p>The first release: a task list over your CalDAV and GNOME calendars, a command line tool and a read-only MCP server.</p>
+        <p xml:lang="de">Die erste Version: eine Aufgabenliste über deine CalDAV- und GNOME-Kalender, ein Kommandozeilenwerkzeug und ein MCP-Server, der nur liest.</p>
       </description>
     </release>
   </releases>
