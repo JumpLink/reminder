@@ -21,9 +21,4 @@ list below.
 
 ## Merged in gjsify, not released
 
-| gjsify PR | Package | What Reminder gets |
-|---|---|---|
-| [#2766](https://github.com/gjsify/gjsify/pull/2766) | `@gjsify/adwaita-extended` | A click on a board card opens its detail. The column forwarded the card widget instead of its id, so nothing opened. |
-| [#2767](https://github.com/gjsify/gjsify/pull/2767) | `@gjsify/pim` | `CalendarInfo.local` marks EDS lists kept on this computer, so *Use existing list* offers them. Until then that page lists nothing; on the bump drop `SystemCalendar` in `preferences/controller.ts`. |
-| [#2768](https://github.com/gjsify/gjsify/pull/2768) | `@gjsify/adwaita-extended` | Impossible dates (31 February) and `NaN` no longer reach the calendar views: `parseIsoDate` refuses them, `visibleRange` and `clampColumn` treat `NaN` as absent. |
-| [#2769](https://github.com/gjsify/gjsify/pull/2769), [#2771](https://github.com/gjsify/gjsify/pull/2771), [#2773](https://github.com/gjsify/gjsify/pull/2773), [#2774](https://github.com/gjsify/gjsify/pull/2774) | `@gjsify/adwaita-extended` | Board card, board column, composer bar and time grid are built from Blueprint templates. No visible change; the package's widgets can now also be used inside a template. |
+Nothing pending: everything up to gjsify 0.64.61 is released and pinned.
