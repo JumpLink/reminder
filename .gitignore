@@ -20,3 +20,4 @@ config.json
 # Editor / OS
 .DS_Store
 *.log
+_site/
