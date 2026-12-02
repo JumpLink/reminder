@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – Reminder</title>
+<meta name="description" content="Was Reminder mit Daten tut.">
+<link rel="canonical" href="https://jumplink.eu/reminder/de/privacy/">
+<link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/privacy/">
+<link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datenschutz – Reminder">
+<meta property="og:description" content="Was Reminder mit Daten tut.">
+<meta property="og:url" content="https://jumplink.eu/reminder/de/privacy/">
+<meta property="og:site_name" content="Reminder">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://jumplink.eu/reminder/og-de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Datenschutz – Reminder">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Datenschutz – Reminder">
+<meta name="twitter:description" content="Was Reminder mit Daten tut.">
+<meta name="twitter:image" content="https://jumplink.eu/reminder/og-de.png">
+<meta name="theme-color" content="#cfe0f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f3a63" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="/reminder/eu.jumplink.Reminder.svg">
+
+
+<style>:root{--brand-light:#cfe0f7;--band-fg-light:#10233b;--brand-dark:#1f3a63;--band-fg-dark:#ffffff}</style>
+<link rel="stylesheet" href="/reminder/assets/site-e0678b0f.css">
+<script type="module" src="/reminder/assets/site-57b8cae1.js"></script>
+</head>
+<body>
+<div class="topbar">
+<div class="bar-inner">
+<a class="bar-brand" href="/reminder/de/">
+<img src="/reminder/eu.jumplink.Reminder.svg" alt="" width="24" height="24">
+<span>Reminder</span>
+</a>
+<div class="bar-end">
+
+<nav class="bar-languages" aria-label="Sprache"><ul><li><a href="/reminder/en/privacy/" hreflang="en" lang="en">EN</a></li><li><span aria-current="true">DE</span></li></ul></nav>
+<a class="bar-link" href="https://github.com/JumpLink/reminder"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5.6 11.8 2 8l3.6-3.8M10.4 4.2 14 8l-3.6 3.8M9.4 2.6 6.6 13.4"/></svg><span>GitHub</span></a>
+</div>
+</div>
+</div>
+<header class="masthead">
+<div class="hero-inner">
+<div class="hero-icon" style="--icon-url:url(/reminder/eu.jumplink.Reminder.svg)"><img src="/reminder/eu.jumplink.Reminder.svg" alt="" width="128" height="128"></div>
+<div class="hero-text">
+<h1>Datenschutz</h1>
+<p class="hero-by">Reminder</p>
+</div>
+</div>
+</header>
+<main>
+<div class="column privacy-statement">
+<p class="privacy-hosting">Diese Seite ist eine statische Datei: keine Cookies, keine Analysewerkzeuge, nichts von Drittanbietern. Wer sie bereitstellt, kann dabei die üblichen Zugriffsprotokolle eines Webservers führen. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">Hinweis des Hosting-Anbieters</a></p>
+<h2>Datenschutz</h2>
+<p>Diese Seite beschreibt, was die App Reminder mit deinen Daten macht. Sie ist eine Desktop-App mit Kommandozeile und MCP-Server, kein Online-Dienst. Die App ist Open Source, deshalb verlinken wichtige Aussagen auf die Quelldatei, auf der sie beruhen, und lassen sich nachprüfen, statt geglaubt werden zu müssen.</p>
+<p>Die Angaben zum Anbieter stehen im <a href="../legal-notice/">Impressum</a>. Kontakt bei Datenschutzfragen: Pascal Garber, JumpLink, pascal@jumplink.eu.</p>
+<h3>1. Der Entwickler erhält keine Daten</h3>
+<p>Der Entwickler betreibt für diese App keinen Server. Der Quelltext enthält keine Analyse, keine Absturzberichte, keine Telemetrie und keine Update-Prüfung. Wo die App mit Dritten spricht, ist es ein Dienst, den du selbst eingerichtet hast, mit deinem eigenen Konto. Was dieser Dienst mit den Daten macht, regeln seine eigenen Bedingungen und seine Datenschutzerklärung, nicht diese Seite.</p>
+<h3>2. Deine Daten bleiben, wo sie schon sind</h3>
+<p>Reminder zeigt Termine, Aufgaben und Karten aus Kalendern und Boards, die du schon nutzt, und schreibt Änderungen dorthin zurück. Die App hat kein eigenes Konto und kopiert nichts auf einen eigenen Server.</p>
+<p>Auf deinem Computer speichert sie:</p>
+<ul><li>die Konfiguration (welche Konten, Kalender und Boards, und was ein KI-Assistent ändern darf) in <code>~/.config/reminder</code> (<a href="https://github.com/JumpLink/reminder/blob/main/app/src/core/config.ts">config.ts</a>);</li><li>eine Kopie dessen, was sie zuletzt gelesen hat, damit die App offline funktioniert, in <code>~/.cache/reminder</code> (<a href="https://github.com/JumpLink/reminder/blob/main/packages/cache-fs/src/index.ts">cache-fs</a>); wer sie löscht, verliert nichts;</li><li>Aufgabenlisten, die du auf diesem Computer anlegst, als <code>.ics</code>-Dateien in <code>~/.local/share/reminder/vdir</code> (<a href="https://github.com/JumpLink/reminder/blob/main/packages/vdir/src/index.ts">vdir</a>).</li></ul>
+<h3>3. Passwörter und Tokens liegen im Schlüsselbund</h3>
+<p>Passwörter und API-Tokens deiner Konten liegen im Secret Service (GNOME-Schlüsselbund), nicht in der Konfigurationsdatei (<a href="https://github.com/JumpLink/reminder/blob/main/packages/secrets-libsecret/src/store.gjs.ts">secrets-libsecret</a>).</p>
+<h3>4. Verbindungen, die die App aufbaut</h3>
+<p>Die App verbindet sich nur mit den Diensten, die du als Konto hinzufügst: CalDAV-Server wie Nextcloud, Nextcloud Deck, OpenProject und Zenkit (<a href="https://github.com/JumpLink/reminder/blob/main/packages/deck/src/deck-source.ts">Deck</a>, <a href="https://github.com/JumpLink/reminder/blob/main/packages/openproject/src/openproject-source.ts">OpenProject</a>, <a href="https://github.com/JumpLink/reminder/blob/main/packages/zenkit/src/source.ts">Zenkit</a>). Die Kalender deiner GNOME-Sitzung liest sie über den Evolution Data Server auf deinem Computer, der mit den Konten spricht, die du in GNOME eingerichtet hast.</p>
+<h3>5. Der MCP-Server: ein KI-Client, den du selbst verbindest</h3>
+<p>Die App enthält einen MCP-Server, über den ein KI-Assistent deiner Wahl deine Kalender, Aufgaben und Boards lesen kann. Die App richtet diese Verbindung nicht von selbst ein: Du trägst den Server in deinem KI-Client ein. Er spricht mit diesem Client direkt auf deinem Computer (stdio) und öffnet keinen Netzwerk-Port (<a href="https://github.com/JumpLink/reminder/blob/main/app/src/frontends/mcp/server.ts">server.ts</a>).</p>
+<p>Sobald er verbunden ist, geht, was der Assistent liest, an diesen KI-Client und von dort an dessen Anbieter, zu dessen Bedingungen. Der Assistent kann nur lesen. Eine Änderung braucht in der Konfiguration eine Freigabe für eine Fähigkeit und genau einen Kalender oder ein Board; ohne sie werden die Schreibwerkzeuge gar nicht angeboten.</p>
+<h3>6. Deine Rechte</h3>
+<p>Der Entwickler hat keine personenbezogenen Daten über dich, auf seiner Seite gibt es also nichts nachzuschlagen oder zu löschen. Deine Daten liegen auf deinem Gerät und bei den Diensten, die du verbunden hast; wende dich mit Anfragen an deren eigene Kanäle. Fragen zu dieser Seite: pascal@jumplink.eu.</p>
+<h3>7. Änderungen</h3>
+<p>Diese Seite ändert sich im selben Commit wie das Verhalten, das sie beschreibt.</p>
+<p class="support-back"><a href="/reminder/de/">Zurück zu Reminder</a></p>
+</div>
+</main>
+<footer class="footer">
+<div class="footer-inner">
+<nav class="footer-languages" aria-label="Sprache"><ul><li><a href="/reminder/en/privacy/" hreflang="en" lang="en">English</a></li><li><span aria-current="true">Deutsch</span></li></ul></nav>
+<p class="footer-source"><a href="https://github.com/JumpLink/reminder"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5.6 11.8 2 8l3.6-3.8M10.4 4.2 14 8l-3.6 3.8M9.4 2.6 6.6 13.4"/></svg><span>Quellcode</span></a></p>
+<p class="footer-license">Reminder steht unter der Lizenz AGPL-3.0-or-later. Diese Seite gibt Texte unter der Lizenz CC0-1.0 wieder.</p>
+<p class="footer-made"><a href="https://github.com/gjsify/gjsify">Gemacht mit gjsify</a></p>
+<ul class="footer-legal"><li><a href="/reminder/de/legal-notice/">Impressum</a></li><li><a href="/reminder/de/privacy/">Datenschutz</a></li></ul>
+</div>
+</footer>
+</body>
+</html>

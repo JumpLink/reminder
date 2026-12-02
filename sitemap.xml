@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jumplink.eu/reminder/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/en/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/support/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/de/support/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/support/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/privacy/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/legal-notice/"/>
+  </url>
+  <url>
+    <loc>https://jumplink.eu/reminder/de/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jumplink.eu/reminder/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://jumplink.eu/reminder/de/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jumplink.eu/reminder/en/legal-notice/"/>
+  </url>
+</urlset>

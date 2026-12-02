@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "eu.jumplink.Reminder",
+  "name": {
+    "en": "Reminder"
+  },
+  "summary": {
+    "en": "Plan events and tasks",
+    "de": "Termine und To-dos planen"
+  },
+  "icon": "https://jumplink.eu/reminder/eu.jumplink.Reminder.svg",
+  "url": "https://jumplink.eu/reminder/",
+  "languages": [
+    "en",
+    "de"
+  ],
+  "developer": {
+    "id": "eu.jumplink",
+    "name": "Pascal Garber"
+  }
+}
