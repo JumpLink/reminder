@@ -4,6 +4,8 @@
   Validate: `appstreamcli validate --pedantic --no-net app/data/eu.jumplink.Reminder.metainfo.xml`
   and `desktop-file-validate app/data/eu.jumplink.Reminder.desktop`. The pedantic
   `cid-contains-uppercase-letter` note is expected: the app ID is fixed.
+- `gjsify site build --out _site` — the website at https://jumplink.eu/reminder/, from the metainfo and
+  `gjsify.site` in `package.json`; `.github/workflows/deploy-site.yml` publishes it to `gh-pages`.
 - `app/dev/screenshots.sh` — listing screenshots from the demo data into `docs/screenshots/`.
   TODO: Board is still a placeholder, so it has no motif yet.
 - `app/dev/install-user.sh [<ref>]` — until a package is published: builds `origin/main` (or
