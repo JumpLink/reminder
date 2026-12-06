@@ -16,6 +16,6 @@
     "src"
   ],
   "dependencies": {
-    "@gjsify/pim": "0.64.61"
+    "@gjsify/pim": "0.64.65"
   }
 }
