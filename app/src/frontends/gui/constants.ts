@@ -3,9 +3,10 @@
  * three size classes and the view ids. No `gi://` here, so the thresholds are tested on Node.
  */
 
-import { IDENTITY } from '../../core/identity.ts';
+import { IDENTITY, builtVersion } from '../../core/identity.ts';
+import { VERSION } from '../../core/runtime.ts';
 
-export { VERSION as APP_VERSION } from '../../core/runtime.ts';
+export const APP_VERSION = builtVersion ?? VERSION;
 
 export const APP_ID = IDENTITY.appId;
 export const APP_NAME = IDENTITY.displayName;

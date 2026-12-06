@@ -60,6 +60,7 @@ import agendaRules from './unit/widgets/agenda-rules.test.ts';
 
 import calendarLayout from './unit/calendar-layout/calendar-layout.test.ts';
 
+import buildProfileTest from './unit/core/build-profile.test.ts';
 import sizeClasses from './unit/gui/size-classes.test.ts';
 import guiViewModel from './unit/gui/view-model.test.ts';
 import guiCalendarViewModel from './unit/gui/calendar-view-model.test.ts';
@@ -132,6 +133,7 @@ run({
   timeGridRules,
   agendaRules,
   calendarLayout,
+  buildProfileTest,
   sizeClasses,
   guiViewModel,
   guiCalendarViewModel,
