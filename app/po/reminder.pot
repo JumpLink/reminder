@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: reminder\n"
 "Report-Msgid-Bugs-To: https://github.com/JumpLink/reminder/issues\n"
-"POT-Creation-Date: 2026-12-01 21:16+0100\n"
+"POT-Creation-Date: 2026-12-09 00:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -860,7 +860,7 @@ msgstr ""
 #: src/frontends/cli/priorities.ts:60
 #: src/frontends/gui/calendar-view-model.ts:266
 #: src/frontends/gui/views/calendar.ts:101
-#: src/frontends/gui/views/calendar.ts:217 src/frontends/gui/views/tasks.ts:153
+#: src/frontends/gui/views/calendar.ts:217 src/frontends/gui/views/tasks.ts:219
 msgid "(no title)"
 msgstr ""
 
@@ -1008,7 +1008,7 @@ msgstr ""
 
 #: src/frontends/gui/board-view-model.ts:104
 #: src/frontends/gui/views/preferences/board-controller.ts:133
-#: src/frontends/gui/views/tasks.ts:41
+#: src/frontends/gui/views/tasks.ts:55
 msgid "In progress"
 msgstr ""
 
@@ -1028,8 +1028,8 @@ msgstr ""
 #: src/frontends/gui/views/preferences/controller.ts:119
 #: src/frontends/gui/views/preferences/controller.ts:168
 #: src/frontends/gui/views/preferences/controller.ts:178
-#: src/frontends/gui/views/preferences/controller.ts:387
-#: src/frontends/gui/views/tasks.ts:57 src/frontends/gui/views/tasks.ts:132
+#: src/frontends/gui/views/preferences/controller.ts:383
+#: src/frontends/gui/views/tasks.ts:71 src/frontends/gui/views/tasks.ts:155
 msgid "Untitled"
 msgstr ""
 
@@ -1105,11 +1105,11 @@ msgstr ""
 msgid "Not up to date — {sources}"
 msgstr ""
 
-#: src/frontends/gui/main.ts:77
+#: src/frontends/gui/main.ts:78
 msgid "No calendar backend could be set up."
 msgstr ""
 
-#: src/frontends/gui/main.ts:156
+#: src/frontends/gui/main.ts:161
 msgid "Calendar events and reminders from your existing calendars."
 msgstr ""
 
@@ -1222,7 +1222,7 @@ msgstr ""
 msgid "Column"
 msgstr ""
 
-#: src/frontends/gui/views/board.ts:150 src/frontends/gui/views/tasks.ts:75
+#: src/frontends/gui/views/board.ts:150 src/frontends/gui/views/tasks.ts:89
 msgid "Due"
 msgstr ""
 
@@ -1857,65 +1857,77 @@ msgstr ""
 msgid "The lists on this computer cannot be read"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:40
+#: src/frontends/gui/views/tasks.ts:36
+msgid "Complete"
+msgstr ""
+
+#: src/frontends/gui/views/tasks.ts:37
+msgid "Reopen"
+msgstr ""
+
+#: src/frontends/gui/views/tasks.ts:38
+msgid "Postpone"
+msgstr ""
+
+#: src/frontends/gui/views/tasks.ts:54
 msgid "Open"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:42
+#: src/frontends/gui/views/tasks.ts:56
 msgid "Completed"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:43
+#: src/frontends/gui/views/tasks.ts:57
 msgid "Cancelled"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:44
+#: src/frontends/gui/views/tasks.ts:58
 msgid "Unknown"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:68
+#: src/frontends/gui/views/tasks.ts:82
 msgid "List"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:77
+#: src/frontends/gui/views/tasks.ts:91
 msgid "Status"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:97 src/frontends/gui/views/tasks.ts:213
+#: src/frontends/gui/views/tasks.ts:111 src/frontends/gui/views/tasks.ts:281
 #: src/frontends/gui/window.ts:89
 msgid "Tasks"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:98 src/frontends/gui/views/tasks.ts:215
+#: src/frontends/gui/views/tasks.ts:112 src/frontends/gui/views/tasks.ts:283
 #: src/frontends/gui/window.ts:90
 msgid "Your reminders will appear here."
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:123
+#: src/frontends/gui/views/tasks.ts:146
 msgid "This task was changed elsewhere. Reloading it."
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:124
+#: src/frontends/gui/views/tasks.ts:147
 msgid "Changing this list is not allowed."
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:126
+#: src/frontends/gui/views/tasks.ts:149
 msgid "Could not save: {message}"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:187
+#: src/frontends/gui/views/tasks.ts:254
 msgid "Sign in again"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:205
+#: src/frontends/gui/views/tasks.ts:273
 msgid "Completed ({count})"
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:215
+#: src/frontends/gui/views/tasks.ts:283
 msgid "Every list is hidden."
 msgstr ""
 
-#: src/frontends/gui/views/tasks.ts:235
+#: src/frontends/gui/views/tasks.ts:319
 msgid "Cannot load tasks"
 msgstr ""
 

@@ -39,6 +39,7 @@ import { COLOR_SCHEMES, createGuiSettings, createMemorySettings, type ColorSchem
 import { createGuiSync, type GuiSync } from './sync.ts';
 import { applyColorScheme, presentPreferences } from './views/preferences/index.ts';
 import type { PreferencesEnv } from './views/preferences/controller.ts';
+import { loadPriel, usePriel } from './priel.ts';
 import { MainWindow } from './window.ts';
 
 // Pin GTK 4 before libadwaita pulls it in; keep the import referenced.
@@ -140,6 +141,10 @@ async function startServices(window: MainWindow): Promise<void> {
 }
 
 export async function runGui(): Promise<number> {
+  // Before the first window: the views read the kit while they build. Absent Priel is not an error.
+  const priel = await loadPriel();
+  usePriel(priel.kit);
+  console.log(priel.note);
   // The widgets bind their own domain on load; point it at the catalogue the app ships beside its own.
   initWidgetI18n(defaultLocaleDir());
   const hooks = readAppDevHooks({ prefix: DEV_HOOK_PREFIX });
