@@ -6,6 +6,8 @@
  */
 
 import Adw from '@girs/adw-1';
+import Gio from '@girs/gio-2.0';
+import GLib from '@girs/glib-2.0';
 import Gtk from '@girs/gtk-4.0';
 import { AdaptivePane, TaskRow } from '@gjsify/adwaita-extended';
 
@@ -13,6 +15,9 @@ import { _, fmt, type AgendaOccurrence, type ReminderItem, type ReminderStatus }
 
 import type { SizeClass } from '../constants.ts';
 import type { TasksModel, WriteOutcome } from '../model.ts';
+import { prielKit, type PrielSwipeSpec } from '../priel.ts';
+import { marksOf, refreshSettled, type RefreshMarks } from '../pull-refresh.ts';
+import { rowActionsOf, swipeSidesOf, type RowAction } from '../row-actions.ts';
 import { onSignal } from '../signals.ts';
 import {
   buildVisibleAgenda,
@@ -23,6 +28,15 @@ import {
   sectionTitle,
   toRowData,
 } from '../view-model.ts';
+
+/** A pull that never hears back from the sync service closes after this long. */
+const PULL_TIMEOUT_S = 20;
+
+const swipeLook: Record<RowAction, Pick<PrielSwipeSpec, 'iconName' | 'role'> & { title: () => string }> = {
+  complete: { title: () => _('Complete'), iconName: 'object-select-symbolic', role: 'success' },
+  reopen: { title: () => _('Reopen'), iconName: 'edit-undo-symbolic', role: 'accent' },
+  postpone: { title: () => _('Postpone'), iconName: 'x-office-calendar-symbolic', role: 'warning' },
+};
 
 const escapeMarkup = (text: string): string =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -103,9 +117,18 @@ export function createTasksView(toast: (message: string) => void): TasksView {
   stack.add_named(status, 'status');
   stack.add_named(scroller, 'list');
 
+  // Pull to refresh where Priel is installed; Ctrl+R and the overview's button remain either way.
+  const refreshView = prielKit()?.newRefreshView?.(stack) ?? null;
+  let pull: { marks: RefreshMarks; timer: number } | null = null;
+  const endPull = (): void => {
+    if (pull === null || refreshView === null) return;
+    GLib.source_remove(pull.timer);
+    pull = null;
+    refreshView.refreshing = false;
+  };
   const main = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL });
   main.append(banner);
-  main.append(stack);
+  main.append(refreshView ?? stack);
 
   const pane = new AdaptivePane();
   pane.setMain(main);
@@ -132,7 +155,35 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     pane.present(buildDetail(item, list?.name ?? item.calendarUid), item.summary ?? _('Untitled'));
   };
 
-  const buildRow = (item: ReminderItem, now: Date): TaskRow => {
+  // The swipe bins activate these, with the reminder's `calendar\n uid` as target: the same handlers
+  // as the row's buttons and menu, and the model's grant gate behind both.
+  const keyOf = (item: ReminderItem): string => `${item.calendarUid}\n${item.uid}`;
+  const shown = new Map<string, ReminderItem>();
+  const actions = new Gio.SimpleActionGroup();
+  const runOn = (name: RowAction, run: (item: ReminderItem) => Promise<WriteOutcome> | undefined): void => {
+    const action = new Gio.SimpleAction({ name, parameterType: GLib.VariantType.new('s') });
+    action.connect('activate', (_a, target) => {
+      const item = target ? shown.get(target.get_string()[0]) : undefined;
+      if (item) void run(item)?.then(report);
+    });
+    actions.add_action(action);
+  };
+  runOn('complete', (item) => model?.setDone(item, true));
+  runOn('reopen', (item) => model?.setDone(item, false));
+  runOn('postpone', (item) => model?.postpone(item));
+  sections.insert_action_group('row', actions);
+
+  /** TaskRow's own touch drag would claim the swipe at 12 px, before Priel's at 16: take it off. */
+  // fixed upstream in gjsify: SwipeRow gets a way to turn its drag off; remove this loop on the bump
+  const dropOwnSwipe = (row: Gtk.Widget): void => {
+    const list = row.observe_controllers();
+    for (let i = list.get_n_items() - 1; i >= 0; i--) {
+      const controller = list.get_item(i) as Gtk.EventController;
+      if (controller instanceof Gtk.GestureDrag) row.remove_controller(controller);
+    }
+  };
+
+  const buildRow = (item: ReminderItem, now: Date): Gtk.Widget => {
     const calendar = model?.calendar(item.calendarUid) ?? null;
     const row = new TaskRow();
     row.setTask(toRowData(item, { name: calendar?.name ?? '', colour: colourFor(item.calendarUid) }), now);
@@ -144,7 +195,22 @@ export function createTasksView(toast: (message: string) => void): TasksView {
       void model?.postpone(item).then(report);
     });
     onSignal(row, 'activated', () => showDetail(item));
-    return row;
+
+    const newSwipeBin = prielKit()?.newSwipeBin;
+    if (!newSwipeBin) return row;
+    shown.set(keyOf(item), item);
+    const sides = swipeSidesOf(rowActionsOf(item, row.writable));
+    if (!sides.start && !sides.end) return row;
+    dropOwnSwipe(row);
+    const spec = (action: RowAction | null): PrielSwipeSpec | null =>
+      action && {
+        title: swipeLook[action].title(),
+        iconName: swipeLook[action].iconName,
+        role: swipeLook[action].role,
+        actionName: `row.${action}`,
+        target: GLib.Variant.new_string(keyOf(item)),
+      };
+    return newSwipeBin(row, { start: spec(sides.start), end: spec(sides.end) });
   };
 
   const buildEventRow = (o: AgendaOccurrence): Adw.ActionRow => {
@@ -170,6 +236,7 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     heading.set_margin_start(12);
     const list = new Gtk.ListBox({ selectionMode: Gtk.SelectionMode.NONE });
     list.add_css_class('boxed-list');
+    if (prielKit()?.newSwipeBin) list.add_css_class('flush-rows');
     for (const o of events) list.append(buildEventRow(o));
     for (const item of items) list.append(buildRow(item, now));
     box.append(heading);
@@ -189,6 +256,7 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     banner.set_revealed(problems !== null);
 
     clear();
+    shown.clear();
     const agenda = buildVisibleAgenda(model.reminders(), hidden, now, model.occurrences());
     for (const section of agenda.sections) {
       sections.append(
@@ -216,7 +284,23 @@ export function createTasksView(toast: (message: string) => void): TasksView {
       );
     }
     stack.set_visible_child_name(any ? 'list' : 'status');
+    if (pull !== null && refreshSettled(pull.marks, sources)) endPull();
   }
+
+  refreshView?.onRefreshRequested(() => {
+    if (model === null) return endPull();
+    pull = {
+      marks: marksOf(model.syncStatus()),
+      timer: GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, PULL_TIMEOUT_S, () => {
+        pull = null;
+        if (refreshView) refreshView.refreshing = false;
+        return GLib.SOURCE_REMOVE;
+      }),
+    };
+    refreshView.refreshing = true;
+    model.refresh();
+    if (refreshSettled(pull.marks, model.syncStatus())) endPull();
+  });
 
   return {
     widget: pane,
