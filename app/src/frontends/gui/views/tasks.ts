@@ -8,6 +8,7 @@
 import Adw from '@girs/adw-1';
 import Gio from '@girs/gio-2.0';
 import GLib from '@girs/glib-2.0';
+import Gdk from '@girs/gdk-4.0';
 import Gtk from '@girs/gtk-4.0';
 import { AdaptivePane, TaskRow } from '@gjsify/adwaita-extended';
 
@@ -37,6 +38,21 @@ const swipeLook: Record<RowAction, Pick<PrielSwipeSpec, 'iconName' | 'role'> & {
   reopen: { title: () => _('Reopen'), iconName: 'edit-undo-symbolic', role: 'accent' },
   postpone: { title: () => _('Postpone'), iconName: 'x-office-calendar-symbolic', role: 'warning' },
 };
+
+/**
+ * `flush-rows` (Priel's swipe bins need it) strips every row's padding; the event rows are plain
+ * action rows in the same list and are not wrapped, so they get Adwaita's own padding back.
+ */
+const EVENT_ROW_CSS = 'list.flush-rows > row.event-row { padding: 2px; }';
+let eventRowStyled = false;
+function styleEventRows(): void {
+  const display = Gdk.Display.get_default();
+  if (eventRowStyled || display === null) return;
+  eventRowStyled = true;
+  const provider = new Gtk.CssProvider();
+  provider.load_from_string(EVENT_ROW_CSS);
+  Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+}
 
 const escapeMarkup = (text: string): string =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -220,6 +236,7 @@ export function createTasksView(toast: (message: string) => void): TasksView {
       subtitle: escapeMarkup([occurrenceTime(o), calendar?.name].filter(Boolean).join(' · ')),
       activatable: false,
     });
+    row.add_css_class('event-row');
     row.add_prefix(new Gtk.Image({ iconName: 'x-office-calendar-symbolic' }));
     return row;
   };
@@ -236,7 +253,10 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     heading.set_margin_start(12);
     const list = new Gtk.ListBox({ selectionMode: Gtk.SelectionMode.NONE });
     list.add_css_class('boxed-list');
-    if (prielKit()?.newSwipeBin) list.add_css_class('flush-rows');
+    if (prielKit()?.newSwipeBin) {
+      list.add_css_class('flush-rows');
+      styleEventRows();
+    }
     for (const o of events) list.append(buildEventRow(o));
     for (const item of items) list.append(buildRow(item, now));
     box.append(heading);
