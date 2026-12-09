@@ -75,6 +75,9 @@ import guiSyncCaldav from './unit/gui/sync-caldav.test.ts';
 import guiDemo from './unit/gui/demo.test.ts';
 import guiPreferences from './unit/gui/preferences.test.ts';
 import guiPreferencesBoard from './unit/gui/preferences-board.test.ts';
+import guiRowActions from './unit/gui/row-actions.test.ts';
+import guiPullRefresh from './unit/gui/pull-refresh.test.ts';
+import guiPriel from './unit/gui/priel.test.ts';
 
 import mcpTools from './unit/mcp/tools.test.ts';
 
@@ -140,6 +143,9 @@ run({
   guiCalendarModel,
   guiSettings,
   guiModel,
+  guiRowActions,
+  guiPullRefresh,
+  guiPriel,
   guiBoardViewModel,
   guiBoardModel,
   guiBoardWrite,

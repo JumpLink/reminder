@@ -82,6 +82,9 @@ src/frontends/gui/calendar-view-model.ts
 src/frontends/gui/constants.ts
 src/frontends/gui/main.ts
 src/frontends/gui/model.ts
+src/frontends/gui/priel.ts
+src/frontends/gui/pull-refresh.ts
+src/frontends/gui/row-actions.ts
 src/frontends/gui/settings.ts
 src/frontends/gui/signals.ts
 src/frontends/gui/sync-sources.ts

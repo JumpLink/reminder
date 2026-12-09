@@ -21,6 +21,23 @@
   },
   "modules": [
     {
+      "name": "priel",
+      "buildsystem": "meson",
+      "config-opts": [
+        "-Dintrospection=enabled",
+        "-Ddocumentation=false",
+        "-Dtests=false",
+        "-Dexamples=false"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/JumpLink/priel.git",
+          "commit": "cff60f481227cd37daff34e965d07748ebcdf6c7"
+        }
+      ]
+    },
+    {
       "name": "reminder",
       "buildsystem": "simple",
       "build-options": {
