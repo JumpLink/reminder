@@ -20,6 +20,7 @@ import { AdaptivePane, FilterChip, KanbanBoard, type BoardColumnData } from '@gj
 import { _, errorMessage, fmt, MINE_FILTERS, type MineFilter } from '@reminder/core';
 
 import type { BoardModel } from '../board-model.ts';
+import { coalesce } from '../coalesce.ts';
 import {
   activeBoardChips,
   anyWritable,
@@ -446,11 +447,13 @@ export function createBoardView(toast: BoardToast): BoardView {
         refresh: (card) => next.refresh(card),
         changed: render,
       });
-      next.subscribe(() => {
-        // A new snapshot may be the one that carries the card into the lane it was dropped in.
-        writer?.reconcile();
-        render();
-      });
+      next.subscribe(
+        coalesce(() => {
+          // A new snapshot may be the one that carries the card into the lane it was dropped in.
+          writer?.reconcile();
+          render();
+        }),
+      );
       render();
     },
     setError(message) {

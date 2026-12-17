@@ -14,6 +14,7 @@ import { AdaptivePane, TaskRow } from '@gjsify/adwaita-extended';
 
 import { _, fmt, type AgendaOccurrence, type ReminderItem, type ReminderStatus } from '@reminder/core';
 
+import { coalesce } from '../coalesce.ts';
 import type { SizeClass } from '../constants.ts';
 import type { TasksModel, WriteOutcome } from '../model.ts';
 import { prielKit, type PrielSwipeSpec } from '../priel.ts';
@@ -264,6 +265,8 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     return box;
   };
 
+  const renderSoon = coalesce(() => render());
+
   function render(): void {
     if (model === null) return;
     const now = new Date();
@@ -328,7 +331,7 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     setModel(next, nextHidden) {
       model = next;
       hidden = nextHidden;
-      next.subscribe(render);
+      next.subscribe(renderSoon);
       render();
     },
     setHidden(next) {
