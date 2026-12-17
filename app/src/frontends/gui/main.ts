@@ -67,16 +67,24 @@ function createServices(window: MainWindow) {
   const settings = demo ? createMemorySettings() : createGuiSettings();
   let context: Context | null = null;
   let current: GuiSync | null = null;
+  let generation = 0;
 
-  const start = async (): Promise<void> => {
+  /** Up to the window showing the new models; the returned `loading` is the first load and sync. */
+  const setUp = async (): Promise<{ loading: Promise<void> } | null> => {
+    const mine = ++generation;
     current?.service.stop();
     const config = store.read();
     context = demo ? createDemoContext(new Date(), config) : createContext();
     const sync = await createGuiSync(context);
+    // A newer start (a second change in the preferences) owns the window now.
+    if (mine !== generation) {
+      sync.service.stop();
+      return null;
+    }
     current = sync;
     if (sync.backend === null) {
       window.showError(sync.problems.join('\n') || _('No calendar backend could be set up.'));
-      return;
+      return null;
     }
     const model = createTasksModel({
       config: context.config(),
@@ -99,8 +107,26 @@ function createServices(window: MainWindow) {
       service: sync.service,
       problems: sync.problems,
     });
-    await model.load();
-    await sync.service.start();
+    // Wrapped: an async function returning a bare promise would wait for it.
+    const loading = (async () => {
+      await model.load();
+      if (mine === generation) await sync.service.start();
+    })();
+    return { loading };
+  };
+
+  const start = async (): Promise<void> => {
+    await (
+      await setUp()
+    )?.loading;
+  };
+
+  // The preferences wait for the new sources to be bound, not for every one of them to load and
+  // sync again: with dozens of lists and a remote board that took over a minute, and the form sat
+  // there with its button greyed out.
+  const rebuild = async (): Promise<void> => {
+    const set = await setUp();
+    void set?.loading.catch((err: unknown) => window.showError(errorMessage(err)));
   };
 
   const env: PreferencesEnv = {
@@ -112,7 +138,7 @@ function createServices(window: MainWindow) {
     failures: () => current?.failures ?? new Map(),
     boards: () => current?.boards ?? [],
     boardProblems: () => current?.boardProblems ?? [],
-    rebuild: start,
+    rebuild,
     // Asked fresh each time: a list made in another app since startup should be on offer.
     ...(demo ? {} : { systemLists: () => createEdsBackend().listCalendars() }),
   };
