@@ -12,6 +12,7 @@ import {
   type ExternalInput,
 } from './board-controller.ts';
 import type { Outcome } from './controller.ts';
+import { createBrowserLogin } from './nextcloud-login.ts';
 import type { PageContext } from './page-context.ts';
 
 const typeLabel = (type: ExternalSourceType): string =>
@@ -40,20 +41,37 @@ export function createBoardSourceForm(ctx: PageContext, editing: string | null):
   if (current) type.set_selected(EXTERNAL_SOURCE_TYPES.indexOf(current.type));
 
   const kind = (): ExternalSourceType => EXTERNAL_SOURCE_TYPES[type.selected] ?? 'deck';
+  const error = new Gtk.Label({ wrap: true, xalign: 0, visible: false });
+  error.add_css_class('error');
+  const showError = (message: string): void => {
+    error.set_label(message);
+    error.set_visible(true);
+  };
+  const browser = createBrowserLogin(
+    () => url.text,
+    (credentials) => {
+      url.set_text(credentials.server);
+      user.set_text(credentials.loginName);
+      secret.set_text(credentials.appPassword);
+      save();
+    },
+    showError,
+  );
   const sync = (): void => {
     user.set_visible(kind() === 'deck');
+    browser.group.set_visible(kind() === 'deck');
+    if (kind() !== 'deck') browser.cancel();
     url.set_title(kind() === 'zenkit' ? _('Server address (optional)') : _('Server address'));
   };
   type.connect('notify::selected', sync);
   sync();
 
-  const error = new Gtk.Label({ wrap: true, xalign: 0, visible: false });
-  error.add_css_class('error');
   const submit = new Adw.ButtonRow({ title: current ? _('Save') : _('Add source') });
   submit.add_css_class('suggested-action');
   const actions = new Adw.PreferencesGroup();
   actions.add(submit);
   prefs.add(form);
+  prefs.add(browser.group);
   prefs.add(actions);
   const note = new Adw.PreferencesGroup();
   note.add(error);
@@ -72,8 +90,7 @@ export function createBoardSourceForm(ctx: PageContext, editing: string | null):
   const finish = (outcome: Outcome, message: string): void => {
     submit.set_sensitive(true);
     if (!outcome.ok) {
-      error.set_label(outcome.message);
-      error.set_visible(true);
+      showError(outcome.message);
       return;
     }
     ctx.toast(message);
@@ -81,7 +98,7 @@ export function createBoardSourceForm(ctx: PageContext, editing: string | null):
     ctx.reload();
   };
 
-  submit.connect('activated', () => {
+  const save = (): void => {
     const input: ExternalInput = {
       name: name.text,
       type: kind(),
@@ -94,7 +111,9 @@ export function createBoardSourceForm(ctx: PageContext, editing: string | null):
     void (
       editing === null ? addExternalSource(ctx.env, input) : editExternalSource(ctx.env, editing, input)
     ).then((outcome) => finish(outcome, editing === null ? _('Source added') : _('Source saved')));
-  });
+  };
+  submit.connect('activated', save);
+  page.connect('hidden', () => browser.cancel());
 
   if (editing !== null) {
     const danger = new Adw.PreferencesGroup();

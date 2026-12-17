@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: reminder\n"
 "Report-Msgid-Bugs-To: https://github.com/JumpLink/reminder/issues\n"
-"POT-Creation-Date: 2026-12-09 00:18+0100\n"
+"POT-Creation-Date: 2026-12-17 19:02+0100\n"
 "PO-Revision-Date: 2026-10-29 21:01+0100\n"
 "Last-Translator: reminder contributors\n"
 "Language-Team: German\n"
@@ -715,6 +715,40 @@ msgstr "Das Fenster endet vor seinem Beginn: {from} – {to}"
 msgid "en"
 msgstr "de"
 
+#: src/core/nextcloud-login.ts:39
+#: src/frontends/gui/views/preferences/controller.ts:265
+msgid "The address must start with https://"
+msgstr "Die Adresse muss mit https:// beginnen"
+
+#: src/core/nextcloud-login.ts:51 src/core/nextcloud-login.ts:79
+#: src/core/nextcloud-login.ts:107
+msgid "The server did not answer like Nextcloud."
+msgstr "Der Server hat nicht wie Nextcloud geantwortet."
+
+#: src/core/nextcloud-login.ts:54
+msgid "The server sent an unsafe address: {address}"
+msgstr "Der Server hat eine unsichere Adresse geschickt: {address}"
+
+#: src/core/nextcloud-login.ts:68
+msgid "Could not reach {host}."
+msgstr "{host} ist nicht erreichbar."
+
+#: src/core/nextcloud-login.ts:72
+msgid ""
+"{host} does not offer a browser login (HTTP {status}). Is it a Nextcloud "
+"server?"
+msgstr ""
+"{host} bietet keine Anmeldung über den Browser an (HTTP {status}). Ist das "
+"ein Nextcloud-Server?"
+
+#: src/core/nextcloud-login.ts:99
+msgid "The login failed (HTTP {status})."
+msgstr "Die Anmeldung ist fehlgeschlagen (HTTP {status})."
+
+#: src/core/nextcloud-login.ts:141
+msgid "The browser login timed out. Start it again."
+msgstr "Die Anmeldung im Browser hat zu lange gedauert. Starte sie neu."
+
 #: src/frontends/cli/accounts.ts:29
 msgid "List the configured accounts"
 msgstr "Die eingerichteten Konten auflisten"
@@ -914,7 +948,7 @@ msgstr "Zeitzone {zone} unbekannt"
 #: src/frontends/cli/priorities.ts:60
 #: src/frontends/gui/calendar-view-model.ts:266
 #: src/frontends/gui/views/calendar.ts:101
-#: src/frontends/gui/views/calendar.ts:217 src/frontends/gui/views/tasks.ts:219
+#: src/frontends/gui/views/calendar.ts:217 src/frontends/gui/views/tasks.ts:235
 msgid "(no title)"
 msgstr "(ohne Titel)"
 
@@ -1067,7 +1101,7 @@ msgstr "Zu tun"
 
 #: src/frontends/gui/board-view-model.ts:104
 #: src/frontends/gui/views/preferences/board-controller.ts:133
-#: src/frontends/gui/views/tasks.ts:55
+#: src/frontends/gui/views/tasks.ts:71
 msgid "In progress"
 msgstr "In Bearbeitung"
 
@@ -1088,7 +1122,7 @@ msgstr "Unsortiert"
 #: src/frontends/gui/views/preferences/controller.ts:168
 #: src/frontends/gui/views/preferences/controller.ts:178
 #: src/frontends/gui/views/preferences/controller.ts:383
-#: src/frontends/gui/views/tasks.ts:71 src/frontends/gui/views/tasks.ts:155
+#: src/frontends/gui/views/tasks.ts:87 src/frontends/gui/views/tasks.ts:171
 msgid "Untitled"
 msgstr "Ohne Titel"
 
@@ -1287,7 +1321,7 @@ msgstr "Spalte"
 msgid "Column"
 msgstr "Spalte in der Quelle"
 
-#: src/frontends/gui/views/board.ts:150 src/frontends/gui/views/tasks.ts:89
+#: src/frontends/gui/views/board.ts:150 src/frontends/gui/views/tasks.ts:105
 msgid "Due"
 msgstr "Fällig"
 
@@ -1432,18 +1466,18 @@ msgstr ""
 "Konfigurationsdatei."
 
 #: src/frontends/gui/views/preferences/account-add.ts:16
-#: src/frontends/gui/views/preferences/board-source-form.ts:33
+#: src/frontends/gui/views/preferences/board-source-form.ts:34
 msgid "Name (optional)"
 msgstr "Name (optional)"
 
 #: src/frontends/gui/views/preferences/account-add.ts:17
-#: src/frontends/gui/views/preferences/board-source-form.ts:34
-#: src/frontends/gui/views/preferences/board-source-form.ts:45
+#: src/frontends/gui/views/preferences/board-source-form.ts:35
+#: src/frontends/gui/views/preferences/board-source-form.ts:64
 msgid "Server address"
 msgstr "Serveradresse"
 
 #: src/frontends/gui/views/preferences/account-add.ts:18
-#: src/frontends/gui/views/preferences/board-source-form.ts:35
+#: src/frontends/gui/views/preferences/board-source-form.ts:36
 msgid "User name"
 msgstr "Benutzername"
 
@@ -1493,6 +1527,7 @@ msgstr ""
 "dieser App entfernt. Auf dem Server ändert sich nichts."
 
 #: src/frontends/gui/views/preferences/account-detail.ts:31
+#: src/frontends/gui/views/preferences/nextcloud-login.ts:45
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1625,17 +1660,17 @@ msgid "Revoke"
 msgstr "Widerrufen"
 
 #: src/frontends/gui/views/preferences/board-controller.ts:64
-#: src/frontends/gui/views/preferences/board-source-form.ts:18
+#: src/frontends/gui/views/preferences/board-source-form.ts:19
 msgid "Nextcloud Deck"
 msgstr "Nextcloud Deck"
 
 #: src/frontends/gui/views/preferences/board-controller.ts:64
-#: src/frontends/gui/views/preferences/board-source-form.ts:18
+#: src/frontends/gui/views/preferences/board-source-form.ts:19
 msgid "OpenProject"
 msgstr "OpenProject"
 
 #: src/frontends/gui/views/preferences/board-controller.ts:64
-#: src/frontends/gui/views/preferences/board-source-form.ts:18
+#: src/frontends/gui/views/preferences/board-source-form.ts:19
 msgid "Zenkit"
 msgstr "Zenkit"
 
@@ -1680,7 +1715,7 @@ msgstr "Gib das Zugriffstoken ein."
 msgid "This source no longer exists."
 msgstr "Diese Quelle gibt es nicht mehr."
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:26
+#: src/frontends/gui/views/preferences/board-source-form.ts:27
 msgid ""
 "The password or token is kept in your desktop keyring, not in the "
 "configuration file."
@@ -1688,48 +1723,48 @@ msgstr ""
 "Das Passwort oder Token liegt im Schlüsselbund deines Desktops, nicht in der "
 "Konfigurationsdatei."
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:29
+#: src/frontends/gui/views/preferences/board-source-form.ts:30
 msgid "Type"
 msgstr "Typ"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:37
+#: src/frontends/gui/views/preferences/board-source-form.ts:38
 msgid "New password or token (empty keeps the stored one)"
 msgstr "Neues Passwort oder Token (leer behält das gespeicherte)"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:37
+#: src/frontends/gui/views/preferences/board-source-form.ts:38
 msgid "App password or token"
 msgstr "App-Passwort oder Token"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:45
+#: src/frontends/gui/views/preferences/board-source-form.ts:64
 msgid "Server address (optional)"
 msgstr "Serveradresse (optional)"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:52
+#: src/frontends/gui/views/preferences/board-source-form.ts:69
 msgid "Save"
 msgstr "Speichern"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:52
+#: src/frontends/gui/views/preferences/board-source-form.ts:69
 msgid "Add source"
 msgstr "Quelle hinzufügen"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:63
+#: src/frontends/gui/views/preferences/board-source-form.ts:81
 #: src/frontends/gui/views/preferences/board.ts:65
 msgid "Add board source"
 msgstr "Board-Quelle hinzufügen"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:96
+#: src/frontends/gui/views/preferences/board-source-form.ts:113
 msgid "Source added"
 msgstr "Quelle hinzugefügt"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:96
+#: src/frontends/gui/views/preferences/board-source-form.ts:113
 msgid "Source saved"
 msgstr "Quelle gespeichert"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:101
+#: src/frontends/gui/views/preferences/board-source-form.ts:120
 msgid "Remove source"
 msgstr "Quelle entfernen"
 
-#: src/frontends/gui/views/preferences/board-source-form.ts:104
+#: src/frontends/gui/views/preferences/board-source-form.ts:123
 msgid "Source removed"
 msgstr "Quelle entfernt"
 
@@ -1806,10 +1841,6 @@ msgstr "Board-Karten bearbeiten"
 #: src/frontends/gui/views/preferences/controller.ts:140
 msgid "Add board cards"
 msgstr "Board-Karten hinzufügen"
-
-#: src/frontends/gui/views/preferences/controller.ts:265
-msgid "The address must start with https://"
-msgstr "Die Adresse muss mit https:// beginnen"
 
 #: src/frontends/gui/views/preferences/controller.ts:267
 msgid "Enter the server address, e.g. https://dav.example.org/"
@@ -1940,77 +1971,99 @@ msgstr "Hier nicht verfügbar"
 msgid "The lists on this computer cannot be read"
 msgstr "Die Listen auf diesem Computer können nicht gelesen werden"
 
-#: src/frontends/gui/views/tasks.ts:36
+#: src/frontends/gui/views/preferences/nextcloud-login.ts:32
+msgid ""
+"Nextcloud: log in in your browser instead of typing a password. The app "
+"receives its own app password, which you can revoke in the Nextcloud "
+"security settings."
+msgstr ""
+"Nextcloud: Melde dich im Browser an, statt ein Passwort einzutippen. Die App "
+"bekommt ein eigenes App-Passwort, das du in den Sicherheitseinstellungen von "
+"Nextcloud widerrufen kannst."
+
+#: src/frontends/gui/views/preferences/nextcloud-login.ts:36
+msgid "Log in with the browser"
+msgstr "Im Browser anmelden"
+
+#: src/frontends/gui/views/preferences/nextcloud-login.ts:40
+msgid "Waiting for the browser…"
+msgstr "Warte auf den Browser …"
+
+#: src/frontends/gui/views/preferences/nextcloud-login.ts:41
+msgid "Log in and grant access there."
+msgstr "Melde dich dort an und erlaube den Zugriff."
+
+#: src/frontends/gui/views/tasks.ts:37
 msgid "Complete"
 msgstr "Abschließen"
 
-#: src/frontends/gui/views/tasks.ts:37
+#: src/frontends/gui/views/tasks.ts:38
 msgid "Reopen"
 msgstr "Wieder öffnen"
 
-#: src/frontends/gui/views/tasks.ts:38
+#: src/frontends/gui/views/tasks.ts:39
 msgid "Postpone"
 msgstr "Verschieben"
 
-#: src/frontends/gui/views/tasks.ts:54
+#: src/frontends/gui/views/tasks.ts:70
 msgid "Open"
 msgstr "Offen"
 
-#: src/frontends/gui/views/tasks.ts:56
+#: src/frontends/gui/views/tasks.ts:72
 msgid "Completed"
 msgstr "Erledigt"
 
-#: src/frontends/gui/views/tasks.ts:57
+#: src/frontends/gui/views/tasks.ts:73
 msgid "Cancelled"
 msgstr "Abgebrochen"
 
-#: src/frontends/gui/views/tasks.ts:58
+#: src/frontends/gui/views/tasks.ts:74
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/frontends/gui/views/tasks.ts:82
+#: src/frontends/gui/views/tasks.ts:98
 msgid "List"
 msgstr "Liste"
 
-#: src/frontends/gui/views/tasks.ts:91
+#: src/frontends/gui/views/tasks.ts:107
 msgid "Status"
 msgstr "Status"
 
-#: src/frontends/gui/views/tasks.ts:111 src/frontends/gui/views/tasks.ts:281
+#: src/frontends/gui/views/tasks.ts:127 src/frontends/gui/views/tasks.ts:301
 #: src/frontends/gui/window.ts:89
 msgid "Tasks"
 msgstr "Aufgaben"
 
-#: src/frontends/gui/views/tasks.ts:112 src/frontends/gui/views/tasks.ts:283
+#: src/frontends/gui/views/tasks.ts:128 src/frontends/gui/views/tasks.ts:303
 #: src/frontends/gui/window.ts:90
 msgid "Your reminders will appear here."
 msgstr "Deine Erinnerungen erscheinen hier."
 
-#: src/frontends/gui/views/tasks.ts:146
+#: src/frontends/gui/views/tasks.ts:162
 msgid "This task was changed elsewhere. Reloading it."
 msgstr "Diese Aufgabe wurde anderswo geändert. Sie wird neu geladen."
 
-#: src/frontends/gui/views/tasks.ts:147
+#: src/frontends/gui/views/tasks.ts:163
 msgid "Changing this list is not allowed."
 msgstr "Diese Liste darf nicht geändert werden."
 
-#: src/frontends/gui/views/tasks.ts:149
+#: src/frontends/gui/views/tasks.ts:165
 msgid "Could not save: {message}"
 msgstr "Speichern fehlgeschlagen: {message}"
 
-#: src/frontends/gui/views/tasks.ts:254
+#: src/frontends/gui/views/tasks.ts:274
 msgid "Sign in again"
 msgstr "Neu anmelden"
 
-#: src/frontends/gui/views/tasks.ts:273
+#: src/frontends/gui/views/tasks.ts:293
 msgid "Completed ({count})"
 msgstr "Erledigt ({count})"
 
-#: src/frontends/gui/views/tasks.ts:283
+#: src/frontends/gui/views/tasks.ts:303
 msgid "Every list is hidden."
 msgstr "Alle Listen sind ausgeblendet."
 
-#: src/frontends/gui/views/tasks.ts:319
+#: src/frontends/gui/views/tasks.ts:339
 msgid "Cannot load tasks"
 msgstr "Aufgaben konnten nicht geladen werden"
 
