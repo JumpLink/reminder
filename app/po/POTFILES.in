@@ -60,6 +60,7 @@ src/core/expand-events.ts
 src/core/i18n-init.ts
 src/core/i18n.ts
 src/core/identity.ts
+src/core/nextcloud-login.ts
 src/core/runtime.ts
 src/frontends/cli/accounts.ts
 src/frontends/cli/board.ts
@@ -105,6 +106,7 @@ src/frontends/gui/views/preferences/general.ts
 src/frontends/gui/views/preferences/index.ts
 src/frontends/gui/views/preferences/local-list-add.ts
 src/frontends/gui/views/preferences/local-list-use.ts
+src/frontends/gui/views/preferences/nextcloud-login.ts
 src/frontends/gui/views/preferences/page-context.ts
 src/frontends/gui/views/tasks.ts
 src/frontends/gui/window.blp

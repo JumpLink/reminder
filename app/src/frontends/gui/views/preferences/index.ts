@@ -8,6 +8,7 @@ import { createLocalListAdd } from './local-list-add.ts';
 import { createLocalListUse } from './local-list-use.ts';
 import { createAgentAccessPage } from './agent-access.ts';
 import { createBoardPage } from './board.ts';
+import { createBoardSourceForm } from './board-source-form.ts';
 import type { PreferencesEnv } from './controller.ts';
 import { createGeneralPage } from './general.ts';
 import type { PageContext, PrefsPage } from './page-context.ts';
@@ -52,8 +53,9 @@ export function presentPreferences(
   if (page && pages.some((entry) => entry.page.name === page)) dialog.set_visible_page_name(page);
   dialog.present(parent);
   // Dev hooks for screenshots: `REMINDER_APP_PREFS=local-list` opens the form itself,
-  // `=local-list-use` the picker of existing lists.
+  // `=local-list-use` the picker of existing lists, `=board-source` the form for a board source.
   if (page === 'local-list') dialog.push_subpage(createLocalListAdd(ctx));
+  if (page === 'board-source') dialog.push_subpage(createBoardSourceForm(ctx, null));
   if (page === 'local-list-use') dialog.push_subpage(createLocalListUse(ctx));
   return dialog;
 }
