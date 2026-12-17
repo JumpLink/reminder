@@ -61,7 +61,7 @@ export interface PreferencesEnv {
   boards(): readonly BoardBinding[];
   /** Sources that could not even list their boards. */
   boardProblems(): readonly BoardProblem[];
-  /** Rebuild sync and backends from the saved config; resolves when the new service is running. */
+  /** Rebuild sync and backends from the saved config; resolves once the sources are bound, before they load. */
   rebuild(): Promise<void>;
   /**
    * Every calendar and task list of the system's store (EDS), configured or not. Absent where there
