@@ -167,8 +167,10 @@ export function createTasksModel(deps: TasksModelDeps): TasksModel {
   return {
     async load() {
       calendars = await backend.listCalendars();
-      await loadOccurrences();
       notify();
+      // Today's events are an extra: one slow calendar took 15 s here and held back the sync start,
+      // so the tasks showed up only after it. They follow on their own.
+      void loadOccurrences().then(notify);
     },
     calendars: () => [...calendars],
     reminders: () => [...byTarget.values()].flat(),

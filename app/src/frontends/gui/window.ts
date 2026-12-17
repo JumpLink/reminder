@@ -25,6 +25,7 @@ import {
   VIEW_NAMES,
   type ViewName,
 } from './constants.ts';
+import { coalesce } from './coalesce.ts';
 import type { GuiSettings } from './settings.ts';
 import type { BoardModel } from './board-model.ts';
 import type { CalendarModel } from './calendar-model.ts';
@@ -200,11 +201,14 @@ export class MainWindow extends Adw.ApplicationWindow {
     this.calendar.setModel(calendar, settings, this.hidden);
     const showSync = (): void =>
       this.overview.setSync(buildSyncRows([...model.syncStatus(), ...board.syncStatus()], new Date()));
-    const offTasks = model.subscribe(() => {
-      this.overview.setSources(model.calendars(), this.hidden);
-      showSync();
-    });
-    const offBoard = board.subscribe(showSync);
+    const showSyncSoon = coalesce(showSync);
+    const offTasks = model.subscribe(
+      coalesce(() => {
+        this.overview.setSources(model.calendars(), this.hidden);
+        showSyncSoon();
+      }),
+    );
+    const offBoard = board.subscribe(showSyncSoon);
     this.unsubscribe = () => {
       offTasks();
       offBoard();
