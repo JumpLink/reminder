@@ -199,6 +199,9 @@ export function createBoardView(toast: BoardToast): BoardView {
   let filters: BoardFilters = { ...DEFAULT_BOARD_FILTERS };
   /** The lanes as they were last drawn, so a drop index inside one can be read back. */
   let drawn: readonly BoardColumnData[] = [];
+  /** What the lanes were last built from; see `render`. */
+  let drawnKey: string | null = null;
+  let unsubscribe: (() => void) | null = null;
   /** The card whose detail is open, so a re-render keeps it current instead of closing it. */
   let open: string | null = null;
   let building = false;
@@ -386,10 +389,15 @@ export function createBoardView(toast: BoardToast): BoardView {
     if (done.active !== filters.includeDone) setFilters({ ...filters, includeDone: done.active });
   });
 
-  function render(): void {
+  function render(force = true): void {
     if (model === null) return;
     const snapshot = model.snapshot();
     const now = new Date();
+    // A board that answered "unchanged" leaves the snapshot as it was: nothing to rebuild. The
+    // minute is in the key because a card's due flag reads the clock.
+    const key = JSON.stringify([Math.floor(now.getTime() / 60_000), snapshot, filters, writer?.pending()]);
+    if (!force && key === drawnKey) return;
+    drawnKey = key;
     const columns = buildBoardColumns(snapshot, filters, now, writer?.pending());
     drawn = columns;
     const state = boardStatus(snapshot, columns);
@@ -447,11 +455,12 @@ export function createBoardView(toast: BoardToast): BoardView {
         refresh: (card) => next.refresh(card),
         changed: render,
       });
-      next.subscribe(
+      unsubscribe?.();
+      unsubscribe = next.subscribe(
         coalesce(() => {
           // A new snapshot may be the one that carries the card into the lane it was dropped in.
           writer?.reconcile();
-          render();
+          render(false);
         }),
       );
       render();
