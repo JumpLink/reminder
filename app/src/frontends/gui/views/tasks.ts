@@ -265,9 +265,14 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     return box;
   };
 
-  const renderSoon = coalesce(() => render());
+  // What the rows were last built from. A sync answers list by list, most of them "unchanged",
+  // and each answer used to rebuild every row: 12–16 rebuilds of 80 ms every two minutes, and a
+  // window that hung in bursts. The minute is in it because a row's due label reads the clock.
+  let drawn: string | null = null;
+  let unsubscribe: (() => void) | null = null;
+  const renderSoon = coalesce(() => render(false));
 
-  function render(): void {
+  function render(force = true): void {
     if (model === null) return;
     const now = new Date();
     const sources = model.syncStatus();
@@ -278,9 +283,19 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     );
     banner.set_revealed(problems !== null);
 
+    const agenda = buildVisibleAgenda(model.reminders(), hidden, now, model.occurrences());
+    const key = JSON.stringify([
+      Math.floor(now.getTime() / 60_000),
+      agenda,
+      model.calendars().map((c) => [c.uid, c.name]),
+    ]);
+    if (!force && key === drawn) {
+      if (pull !== null && refreshSettled(pull.marks, sources)) endPull();
+      return;
+    }
+    drawn = key;
     clear();
     shown.clear();
-    const agenda = buildVisibleAgenda(model.reminders(), hidden, now, model.occurrences());
     for (const section of agenda.sections) {
       sections.append(
         buildSection(
@@ -329,9 +344,10 @@ export function createTasksView(toast: (message: string) => void): TasksView {
     widget: pane,
     setSizeClass: (sizeClass) => pane.setSizeClass(sizeClass),
     setModel(next, nextHidden) {
+      unsubscribe?.();
       model = next;
       hidden = nextHidden;
-      next.subscribe(renderSoon);
+      unsubscribe = next.subscribe(renderSoon);
       render();
     },
     setHidden(next) {
