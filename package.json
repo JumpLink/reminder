@@ -19,8 +19,8 @@
     "test": "gjsify workspace reminder-cli test"
   },
   "devDependencies": {
-    "@gjsify/cli": "0.64.65",
-    "@gjsify/site": "0.64.65"
+    "@gjsify/cli": "0.64.73-next.414",
+    "@gjsify/site": "0.64.73-next.414"
   },
   "gjsify": {
     "site": {
