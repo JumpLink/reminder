@@ -5,12 +5,15 @@
  * **Optional at runtime, never at build time.** Priel is a native library with a typelib; where it is
  * not installed `gi://Priel` does not resolve and the app must behave exactly as it did before: the
  * rows keep the swipe of `TaskRow` and the refresh stays in the menu and on Ctrl+R. So the import is
- * dynamic and lives only here; the rest of the app sees a `PrielKit` or `null`.
+ * dynamic and lives only here; the rest of the app sees a `PrielKit` or `null`. The specifier is a
+ * literal, `gi://Priel?version=0&optional`, so gjsify's checks see it and do not list Priel as a hard
+ * runtime dependency.
  *
  * **Structural types, on purpose.** The kit lists only the members the app calls, so `gjsify tsc`
  * passes with or without Priel's generated types.
  *
- * `REMINDER_PRIEL=0` (or `false`) turns Priel off even where it is installed.
+ * `REMINDER_PRIEL=0` (or `false`) skips the kit even where it is installed; the import itself is
+ * resolved with the module graph and is not skipped.
  *
  * Lotsman carries the same seam; a shared package is a candidate once a third app wants it.
  */
@@ -101,12 +104,6 @@ export function kitOf(namespace: PrielNamespace): PrielKit {
   return { newSwipeBin: swipeBinOf(namespace), newRefreshView: refreshViewOf(namespace) };
 }
 
-/**
- * `gi://` specifiers are assembled at run time so `gjsify ship` does not list Priel as a hard runtime
- * dependency.
- */
-const priel = (): string => ['gi:/', '/Priel', '?version=0'].join('');
-
 /** What `loadPriel` needs from the outside; the defaults are the real thing, tests pass fakes. */
 export interface PrielDeps {
   readonly env: Readonly<Record<string, string | undefined>>;
@@ -122,7 +119,11 @@ export interface PrielResult {
 function realDeps(): PrielDeps {
   return {
     env: process.env,
-    importNamespace: async () => (await import(priel())).default as PrielNamespace,
+    importNamespace: async () => {
+      const namespace = (await import('gi://Priel?version=0&optional')).default;
+      if (!namespace) throw new Error('Typelib file for namespace Priel not found');
+      return namespace as PrielNamespace;
+    },
   };
 }
 
